@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Cabecera fija (no hace scroll) -->
+    <include
+        android:id="@+id/toolbarAuth"
+        layout="@layout/view_toolbar_auth" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/margen_pantalla"
+            android:paddingVertical="@dimen/espacio_l">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/tipo_acceso_titulo"
+                android:textColor="@color/dark"
+                android:textSize="@dimen/texto_titulo"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:text="@string/tipo_acceso_subtitulo"
+                android:textColor="@color/muted"
+                android:textSize="@dimen/texto_secundario" />
+
+            <include
+                android:id="@+id/cardTrabajador"
+                layout="@layout/view_tarjeta_opcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_xl" />
+
+            <include
+                android:id="@+id/cardCiudadano"
+                layout="@layout/view_tarjeta_opcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m" />
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_l"
+                android:gravity="center"
+                android:text="@string/terminos_aviso"
+                android:textColor="@color/muted"
+                android:textSize="@dimen/texto_pequeno" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

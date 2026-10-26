@@ -1,9 +1,55 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.RSU_MOVILES" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Color principal: botones, checkbox, cursor, enlaces -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_soft</item>
+        <item name="colorOnPrimaryContainer">@color/dark</item>
+
+        <!-- Errores y alertas -->
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- Fondos y superficies (tarjetas, campos) -->
+        <item name="android:colorBackground">@color/light_bg</item>
+        <item name="colorOnBackground">@color/dark</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/dark</item>
+        <item name="colorOnSurfaceVariant">@color/muted</item>
+
+        <!-- Bordes de campos y separadores -->
+        <item name="colorOutline">@color/border</item>
+
+        <!-- Íconos oscuros en la barra de estado (fondo claro) -->
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.RSU_MOVILES" parent="Base.Theme.RSU_MOVILES" />
+
+    <!-- ===== Estilos reutilizables ===== -->
+
+    <!-- Botón principal: verde relleno ("Iniciar Sesión", "Ingresar", "Crear cuenta") -->
+    <style name="Widget.Recolecta.Button.Primario" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Botón secundario: solo borde ("Registrarme") -->
+    <style name="Widget.Recolecta.Button.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="strokeColor">@color/primary</item>
+    </style>
+
+    <!-- Campos de texto con borde (email, contraseña, nombre…) -->
+    <style name="Widget.Recolecta.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxBackgroundColor">@color/white</item>
+    </style>
 </resources>

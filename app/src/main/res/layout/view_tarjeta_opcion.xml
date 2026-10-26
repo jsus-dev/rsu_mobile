@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/radio_tarjeta"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_l">
+
+        <ImageView
+            android:id="@+id/ivIcono"
+            android:layout_width="@dimen/icono_tarjeta"
+            android:layout_height="@dimen/icono_tarjeta"
+            android:background="@drawable/bg_circulo_suave"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/espacio_m"
+            app:tint="@color/primary" />
+
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:gravity="center"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_cuerpo"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDescripcion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:gravity="center"
+            android:textColor="@color/muted"
+            android:textSize="@dimen/texto_secundario" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

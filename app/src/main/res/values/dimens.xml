@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Márgenes y espaciados -->
+    <dimen name="margen_pantalla">24dp</dimen>
+    <dimen name="espacio_xs">4dp</dimen>
+    <dimen name="espacio_s">8dp</dimen>
+    <dimen name="espacio_m">16dp</dimen>
+    <dimen name="espacio_l">24dp</dimen>
+    <dimen name="espacio_xl">32dp</dimen>
+
+    <!-- Tamaños de elementos -->
+    <dimen name="logo_bienvenida">120dp</dimen>
+    <dimen name="icono_tarjeta">64dp</dimen>
+    <dimen name="radio_tarjeta">12dp</dimen>
+
+    <!-- Tipografía -->
+    <dimen name="texto_titulo_app">32sp</dimen>
+    <dimen name="texto_titulo">24sp</dimen>
+    <dimen name="texto_cuerpo">16sp</dimen>
+    <dimen name="texto_secundario">14sp</dimen>
+    <dimen name="texto_pequeno">12sp</dimen>
+</resources>

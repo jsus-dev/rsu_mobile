@@ -1,3 +1,23 @@
 <resources>
-    <string name="app_name">RSU_MOVILES</string>
+    <string name="app_name">RECOLECTA</string>
+    <string name="app_title">RECOLECTA</string>
+    <string name="cd_logo">Logo RECOLECTA</string>
+    <string name="btn_iniciar_sesion">Iniciar Sesión</string>
+
+    <!-- Bienvenida (29a) -->
+    <string name="municipalidad">Municipalidad Distrital de José Leonardo Ortiz</string>
+    <string name="eslogan">Recolección inteligente para nuestro distrito</string>
+    <string name="btn_registrarme">Registrarme</string>
+    <string name="soporte">¿Problemas para ingresar? Contacta a soporte</string>
+    <string name="version_footer">v1.0 · © 2026 Municipalidad de JLO</string>
+
+    <!-- Tipo de acceso (30a) -->
+    <string name="tipo_acceso_titulo">¿Cómo deseas continuar?</string>
+    <string name="tipo_acceso_subtitulo">Selecciona tu tipo de acceso</string>
+    <string name="tipo_trabajador_titulo">Soy Trabajador Municipal</string>
+    <string name="tipo_trabajador_desc">Conductor, ayudante o personal administrativo</string>
+    <string name="tipo_ciudadano_titulo">Soy Ciudadano</string>
+    <string name="tipo_ciudadano_desc">Consulta tu zona y califica el servicio</string>
+    <string name="terminos_aviso">Al continuar aceptas los Términos y Condiciones y la Política de Privacidad</string>
+    <string name="cd_volver">Volver</string>
 </resources>

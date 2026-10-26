@@ -29,6 +29,10 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
+
+    buildFeatures {
+        viewBinding true
+    }
 }
 
 dependencies {
@@ -46,4 +50,12 @@ dependencies {
 
     // Mostrar peticiones y respuestas en consola
     implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+
+    // Navigation: grafos de navegación entre Fragments
+    implementation 'androidx.navigation:navigation-fragment:2.9.8'
+    implementation 'androidx.navigation:navigation-ui:2.9.8'
+
+    // Lifecycle: ViewModel y LiveData (MVVM)
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.10.0'
 }
