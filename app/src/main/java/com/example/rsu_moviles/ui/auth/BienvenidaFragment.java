@@ -35,7 +35,8 @@ public class BienvenidaFragment extends Fragment {
         });
 
         binding.btnRegistrarme.setOnClickListener(v -> {
-            // Lógica del botón "Registrarme"
+            Navigation.findNavController(v)
+                    .navigate(R.id.action_bienvenida_a_registro);
         });
     }
 

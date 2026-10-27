@@ -5,7 +5,7 @@
     android:id="@+id/nav_auth"
     app:startDestination="@id/bienvenidaFragment">
 
-    <!-- Bienvenida -->
+    <!-- 29a: Bienvenida -->
     <fragment
         android:id="@+id/bienvenidaFragment"
         android:name="com.example.rsu_moviles.ui.auth.BienvenidaFragment"
@@ -15,9 +15,12 @@
         <action
             android:id="@+id/action_bienvenida_a_tipoAcceso"
             app:destination="@id/tipoAccesoFragment" />
+        <action
+            android:id="@+id/action_bienvenida_a_registro"
+            app:destination="@id/registroFragment" />
     </fragment>
 
-    <!-- Tipo de acceso -->
+    <!-- 30a: Tipo de acceso -->
     <fragment
         android:id="@+id/tipoAccesoFragment"
         android:name="com.example.rsu_moviles.ui.auth.TipoAccesoFragment"
@@ -40,6 +43,30 @@
             android:name="tipoAcceso"
             android:defaultValue="CIUDADANO"
             app:argType="string" />
+        <argument
+            android:name="email"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+
+        <action
+            android:id="@+id/action_login_a_registro"
+            app:destination="@id/registroFragment" />
+    </fragment>
+
+    <!-- 36a: Registro (solo ciudadanos) -->
+    <fragment
+        android:id="@+id/registroFragment"
+        android:name="com.example.rsu_moviles.ui.auth.RegistroFragment"
+        android:label="Registro"
+        tools:layout="@layout/fragment_registro">
+
+        <!-- Limpia la pila hasta Bienvenida antes de abrir el Login -->
+        <action
+            android:id="@+id/action_registro_a_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/bienvenidaFragment"
+            app:popUpToInclusive="false" />
     </fragment>
 
 </navigation>

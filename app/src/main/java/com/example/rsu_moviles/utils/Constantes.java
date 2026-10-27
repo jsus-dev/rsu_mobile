@@ -11,4 +11,10 @@ public class Constantes {
     // Roles (debe coincidir con los nombres de la tabla "roles")
     public static final String ROL_CONDUCTOR = "conductor";
     public static final String ROL_CIUDADANO = "ciudadano";
+
+    // Email que el Registro le pasa al Login para dejarlo escrito
+    public static final String ARG_EMAIL = "email";
+
+    // Debe coincidir con la regla min:X del backend
+    public static final int PASSWORD_MIN = 8;
 }

@@ -39,7 +39,10 @@ public class LoginFragment extends Fragment {
 
         tipoAcceso = Constantes.TIPO_CIUDADANO;
         if (getArguments() != null) {
-            tipoAcceso = getArguments().getString(Constantes.ARG_TIPO_ACCESO, Constantes.TIPO_CIUDADANO);
+            String emailPrevio = getArguments().getString(Constantes.ARG_EMAIL);
+            if (emailPrevio != null) {
+                binding.etEmail.setText(emailPrevio);
+            }
         }
 
         configurarSegunTipo();
@@ -80,7 +83,8 @@ public class LoginFragment extends Fragment {
         });
 
         binding.tvRegistrate.setOnClickListener(v -> {
-            // Siguiente entrega: navegar a RegistroFragment
+            Navigation.findNavController(v)
+                    .navigate(R.id.action_login_a_registro);
         });
     }
 

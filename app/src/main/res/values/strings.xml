@@ -39,4 +39,22 @@
     <string name="login_registrate">Regístrate aquí</string>
     <string name="login_exito_mock">Ingresaste como %1$s</string>
     <string name="footer_copyright">© 2026 Municipalidad de JLO — RECOLECTA</string>
+
+    <!-- Registro (36a / 36b) -->
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_subtitulo">Regístrate como vecino de JLO</string>
+    <string name="label_nombre">Nombre completo</string>
+    <string name="label_confirmar_password">Confirmar contraseña</string>
+    <string name="label_direccion">Dirección (opcional)</string>
+    <string name="label_distrito">Distrito</string>
+    <string name="hint_nombre">María Chávez</string>
+    <string name="hint_direccion">Av. Ejemplo 000</string>
+    <string name="registro_terminos">Acepto los Términos y Condiciones y la Política de Privacidad</string>
+    <string name="btn_crear_cuenta">Crear cuenta</string>
+    <string name="registro_creando">Creando cuenta…</string>
+    <string name="registro_ya_tienes_cuenta">¿Ya tienes cuenta?</string>
+    <string name="registro_inicia_sesion">Inicia sesión aquí</string>
+    <string name="registro_exito">Cuenta creada. Ya puedes iniciar sesión</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
