@@ -11,4 +11,6 @@
     <color name="primary_soft">#DCFCE7</color>   <!-- Verde suave para estados activos -->
     <color name="border">#E2E8F0</color>         <!-- Borde sutil -->
     <color name="muted">#64748B</color>          <!-- Texto secundario -->
+
+    <color name="danger_soft">#FEF2F2</color>   <!-- Rojo suave para fondos de error -->
 </resources>

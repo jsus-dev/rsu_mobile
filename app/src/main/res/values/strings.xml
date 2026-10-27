@@ -20,4 +20,23 @@
     <string name="tipo_ciudadano_desc">Consulta tu zona y califica el servicio</string>
     <string name="terminos_aviso">Al continuar aceptas los Términos y Condiciones y la Política de Privacidad</string>
     <string name="cd_volver">Volver</string>
+
+    <!-- Login (34a / 34b) -->
+    <string name="login_titulo_trabajador">Iniciar Sesión - Trabajador Municipal</string>
+    <string name="login_titulo_ciudadano">Iniciar Sesión - Ciudadano</string>
+    <string name="login_subtitulo_trabajador">Ingresa con tu cuenta institucional</string>
+    <string name="login_subtitulo_ciudadano">Ingresa con tu correo y contraseña</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Contraseña</string>
+    <string name="hint_email_trabajador">nombre@munijlo.gob.pe</string>
+    <string name="hint_email_ciudadano">correo@ejemplo.com</string>
+    <string name="hint_password">••••••••</string>
+    <string name="login_olvidaste">¿Olvidaste tu contraseña?</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="login_ingresando">Ingresando…</string>
+    <string name="login_sin_cuenta_trabajador">¿No tienes cuenta? Contacta a tu supervisor o al área administrativa</string>
+    <string name="login_sin_cuenta">¿No tienes cuenta?</string>
+    <string name="login_registrate">Regístrate aquí</string>
+    <string name="login_exito_mock">Ingresaste como %1$s</string>
+    <string name="footer_copyright">© 2026 Municipalidad de JLO — RECOLECTA</string>
 </resources>

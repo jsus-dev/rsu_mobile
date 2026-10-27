@@ -22,6 +22,24 @@
         android:id="@+id/tipoAccesoFragment"
         android:name="com.example.rsu_moviles.ui.auth.TipoAccesoFragment"
         android:label="Tipo de acceso"
-        tools:layout="@layout/fragment_tipo_acceso" />
+        tools:layout="@layout/fragment_tipo_acceso">
+
+        <action
+            android:id="@+id/action_tipoAcceso_a_login"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <!-- 34a / 34b: Login compartido -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.rsu_moviles.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+
+        <argument
+            android:name="tipoAcceso"
+            android:defaultValue="CIUDADANO"
+            app:argType="string" />
+    </fragment>
 
 </navigation>

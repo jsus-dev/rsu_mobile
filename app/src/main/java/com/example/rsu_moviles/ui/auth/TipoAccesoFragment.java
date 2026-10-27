@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.databinding.FragmentTipoAccesoBinding;
 import com.example.rsu_moviles.databinding.ViewTarjetaOpcionBinding;
+import com.example.rsu_moviles.utils.Constantes;
 import com.google.android.material.appbar.MaterialToolbar;
 
 public class TipoAccesoFragment extends Fragment {
@@ -45,11 +46,11 @@ public class TipoAccesoFragment extends Fragment {
                 R.string.tipo_ciudadano_titulo, R.string.tipo_ciudadano_desc);
 
         binding.cardTrabajador.getRoot().setOnClickListener(v -> {
-            // Lógica para redirigir al login como "trabajador"
+            irALogin(Constantes.TIPO_TRABAJADOR);
         });
 
         binding.cardCiudadano.getRoot().setOnClickListener(v -> {
-            // Lógica para redirigir al login como "ciudadano"
+            irALogin(Constantes.TIPO_CIUDADANO);
         });
     }
 
@@ -57,6 +58,12 @@ public class TipoAccesoFragment extends Fragment {
         tarjeta.ivIcono.setImageResource(icono);
         tarjeta.tvTitulo.setText(titulo);
         tarjeta.tvDescripcion.setText(descripcion);
+    }
+
+    private void irALogin(String tipoAcceso) {
+        Bundle args = new Bundle();
+        args.putString(Constantes.ARG_TIPO_ACCESO, tipoAcceso);
+        Navigation.findNavController(requireView()).navigate(R.id.action_tipoAcceso_a_login, args);
     }
 
     @Override

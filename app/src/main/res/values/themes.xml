@@ -52,4 +52,13 @@
         <item name="boxCornerRadiusBottomEnd">12dp</item>
         <item name="boxBackgroundColor">@color/white</item>
     </style>
+
+    <!-- Etiqueta sobre los campos ("EMAIL", "CONTRASEÑA"…) -->
+    <style name="Widget.Recolecta.Label" parent="">
+        <item name="android:textSize">@dimen/texto_pequeno</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
 </resources>
