@@ -50,6 +50,7 @@ public class ProgramacionesFragment extends Fragment {
         binding.swipe.setColorSchemeResources(R.color.primary);
         binding.swipe.setOnRefreshListener(viewModel::cargar);
         binding.vacio.btnReintentar.setOnClickListener(v -> viewModel.cargar());
+        BotonRecargar.agregar(this, viewModel::cargar);
 
         viewModel.getCargando().observe(getViewLifecycleOwner(), cargando -> binding.swipe.setRefreshing(cargando));
 
@@ -71,6 +72,13 @@ public class ProgramacionesFragment extends Fragment {
                 binding.vacio.btnReintentar.setVisibility(View.VISIBLE);
             }
         });
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Al volver a la pantalla se traen las programaciones nuevas creadas en la web
+        viewModel.cargar();
     }
 
     @Override

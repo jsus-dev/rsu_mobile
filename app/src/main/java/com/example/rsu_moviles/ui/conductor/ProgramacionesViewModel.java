@@ -22,10 +22,6 @@ public class ProgramacionesViewModel extends ViewModel {
     public LiveData<String> getError() { return error; }
     public LiveData<List<Programacion>> getProgramaciones() { return programaciones; }
 
-    public ProgramacionesViewModel() {
-        cargar();
-    }
-
     public void cargar() {
         cargando.setValue(true);
         error.setValue(null);

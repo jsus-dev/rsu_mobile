@@ -62,6 +62,7 @@
     <string name="menu_programaciones">Programaciones</string>
     <string name="menu_hoy">Hoy</string>
     <string name="menu_historial">Historial</string>
+    <string name="menu_recargar">Recargar</string>
     <string name="menu_cerrar_sesion">Cerrar sesión</string>
     <string name="cerrar_sesion_titulo">¿Cerrar sesión?</string>
     <string name="cerrar_sesion_mensaje">Tendrás que ingresar tu correo y contraseña nuevamente.</string>

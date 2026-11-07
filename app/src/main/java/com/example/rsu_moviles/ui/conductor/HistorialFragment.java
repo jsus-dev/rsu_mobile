@@ -44,6 +44,7 @@ public class HistorialFragment extends Fragment {
         binding.swipe.setColorSchemeResources(R.color.primary);
         binding.swipe.setOnRefreshListener(viewModel::cargar);
         binding.vacio.btnReintentar.setOnClickListener(v -> viewModel.cargar());
+        BotonRecargar.agregar(this, viewModel::cargar);
 
         viewModel.getCargando().observe(getViewLifecycleOwner(), c -> binding.swipe.setRefreshing(c));
 
