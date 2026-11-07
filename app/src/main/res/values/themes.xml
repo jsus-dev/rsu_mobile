@@ -70,4 +70,31 @@
         <item name="boxCornerRadiusBottomEnd">12dp</item>
         <item name="boxBackgroundColor">@color/white</item>
     </style>
+
+    <!-- Tarjeta blanca con borde sutil (programaciones, detalle, historial) -->
+    <style name="Widget.Recolecta.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">@dimen/radio_tarjeta</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Etiqueta de estado redondeada ("Completado", "En ruta") -->
+    <style name="Widget.Recolecta.Chip" parent="">
+        <item name="android:paddingStart">@dimen/espacio_s</item>
+        <item name="android:paddingEnd">@dimen/espacio_s</item>
+        <item name="android:paddingTop">@dimen/espacio_xs</item>
+        <item name="android:paddingBottom">@dimen/espacio_xs</item>
+        <item name="android:textSize">@dimen/texto_pequeno</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:drawablePadding">@dimen/espacio_xs</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <!-- Subtítulo de sección ("Programaciones", "Estado de asistencia del personal") -->
+    <style name="Widget.Recolecta.Seccion" parent="">
+        <item name="android:textColor">@color/dark</item>
+        <item name="android:textSize">@dimen/texto_cuerpo</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

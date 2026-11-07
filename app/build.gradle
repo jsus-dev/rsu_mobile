@@ -32,6 +32,8 @@ android {
 
     buildFeatures {
         viewBinding true
+        // BuildConfig.DEBUG: el log HTTP con cuerpos solo se activa en debug
+        buildConfig true
     }
 }
 
@@ -58,4 +60,10 @@ dependencies {
     // Lifecycle: ViewModel y LiveData (MVVM)
     implementation 'androidx.lifecycle:lifecycle-viewmodel:2.10.0'
     implementation 'androidx.lifecycle:lifecycle-livedata:2.10.0'
+
+    // Mapa del recorrido (OpenStreetMap, sin API key)
+    implementation 'org.osmdroid:osmdroid-android:6.1.20'
+
+    // Deslizar hacia abajo para actualizar listas
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
 }

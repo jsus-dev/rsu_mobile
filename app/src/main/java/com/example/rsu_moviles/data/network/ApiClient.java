@@ -1,5 +1,6 @@
 package com.example.rsu_moviles.data.network;
 
+import com.example.rsu_moviles.BuildConfig;
 import com.example.rsu_moviles.RecolectaApp;
 import com.example.rsu_moviles.data.local.SessionManager;
 
@@ -11,12 +12,19 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
-    private static final String BASE_URL = "https://";
+    // Debe terminar en "/"
+    public static final String BASE_URL = "https://kiara.website/api/";
+
     private static Retrofit retrofit;
+    private static ApiService apiService;
 
     private static OkHttpClient crearOkHttpClient() {
+        // Solo en debug: el cuerpo incluye contraseñas y tokens, no debe quedar en el logcat de producción
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+        logging.setLevel(BuildConfig.DEBUG
+                ? HttpLoggingInterceptor.Level.BODY
+                : HttpLoggingInterceptor.Level.NONE);
+        logging.redactHeader("Authorization");
 
         SessionManager session = SessionManager.getInstance(RecolectaApp.getContext());
 
@@ -29,7 +37,7 @@ public class ApiClient {
                 .build();
     }
 
-    public static Retrofit getClient() {
+    public static synchronized Retrofit getClient() {
         if (retrofit == null) {
             retrofit = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
@@ -42,5 +50,13 @@ public class ApiClient {
 
     public static <T> T createService(Class<T> serviceClass) {
         return getClient().create(serviceClass);
+    }
+
+    // Instancia única de los endpoints
+    public static synchronized ApiService api() {
+        if (apiService == null) {
+            apiService = createService(ApiService.class);
+        }
+        return apiService;
     }
 }

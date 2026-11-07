@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 6. Finalizar recorrido: el conductor ingresa una observación obligatoria -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espacio_m">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Recolecta.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/espacio_m">
+
+                    <include
+                        android:id="@+id/filaZona"
+                        layout="@layout/view_fila_dato" />
+
+                    <include
+                        android:id="@+id/filaVehiculo"
+                        layout="@layout/view_fila_dato" />
+
+                    <include
+                        android:id="@+id/filaAyudantes"
+                        layout="@layout/view_fila_dato" />
+
+                    <include
+                        android:id="@+id/filaTurno"
+                        layout="@layout/view_fila_dato" />
+
+                    <include
+                        android:id="@+id/filaInicio"
+                        layout="@layout/view_fila_dato" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Widget.Recolecta.Seccion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_l"
+                android:text="@string/label_observacion" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilObservacion"
+                style="@style/Widget.Recolecta.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                app:counterEnabled="true"
+                app:counterMaxLength="500"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etObservacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:hint="@string/hint_observacion"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="500"
+                    android:minHeight="@dimen/observacion_alto" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <include
+                android:id="@+id/alerta"
+                layout="@layout/view_alerta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnFinalizar"
+        style="@style/Widget.Recolecta.Button.Primario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/espacio_m"
+        android:text="@string/btn_finalizar_recorrido" />
+</LinearLayout>

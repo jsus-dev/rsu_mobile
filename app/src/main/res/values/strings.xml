@@ -57,4 +57,95 @@
     <string name="registro_exito">Cuenta creada. Ya puedes iniciar sesión</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- ===== Conductor (Avance 08) ===== -->
+    <string name="menu_programaciones">Programaciones</string>
+    <string name="menu_hoy">Hoy</string>
+    <string name="menu_historial">Historial</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+    <string name="cerrar_sesion_titulo">¿Cerrar sesión?</string>
+    <string name="cerrar_sesion_mensaje">Tendrás que ingresar tu correo y contraseña nuevamente.</string>
+    <string name="cerrar_sesion_en_curso">Tienes un recorrido en curso. Finalízalo antes de cerrar sesión.</string>
+    <string name="btn_aceptar">Aceptar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="btn_reintentar">Reintentar</string>
+    <string name="sesion_expirada">Tu sesión expiró. Vuelve a iniciar sesión.</string>
+
+    <!-- Mis programaciones -->
+    <string name="titulo_mis_programaciones">Mis Programaciones</string>
+    <string name="conductor_nombre">Conductor: %1$s</string>
+    <string name="conductor_dni">DNI: %1$s</string>
+    <string name="seccion_programaciones">Programaciones</string>
+    <string name="vehiculo_con_placa">Vehículo: %1$s (%2$s)</string>
+    <string name="turno_con_horas">Turno: %1$s (%2$s - %3$s)</string>
+    <string name="sin_programaciones">No tienes programaciones vigentes.</string>
+
+    <!-- Programación de hoy -->
+    <string name="titulo_programacion_hoy">Programación de Hoy</string>
+    <string name="hay_programacion_hoy">Hay programación para hoy</string>
+    <string name="label_zona">Zona</string>
+    <string name="label_vehiculo">Vehículo</string>
+    <string name="label_ayudantes">Ayudantes</string>
+    <string name="label_turno">Turno</string>
+    <string name="sin_ayudantes">Sin ayudantes</string>
+    <string name="nombre_placa">%1$s (%2$s)</string>
+    <string name="nombre_horas">%1$s (%2$s - %3$s)</string>
+    <string name="estado_asistencia_personal">Estado de asistencia del personal</string>
+    <string name="conductor_tu">Conductor (Tú)</string>
+    <string name="asistencia_presente">Presente</string>
+    <string name="asistencia_falta">Sin marcar</string>
+    <string name="btn_iniciar_recorrido">INICIAR RECORRIDO</string>
+    <string name="btn_ver_recorrido">VER RECORRIDO EN CURSO</string>
+    <string name="iniciando_recorrido">Iniciando…</string>
+    <string name="todos_asistieron_titulo">¡Todo el personal ha asistido!</string>
+    <string name="todos_asistieron_mensaje">Puede iniciar el recorrido.</string>
+    <string name="permiso_ubicacion_requerido">Se necesita el permiso de ubicación para registrar el recorrido.</string>
+
+    <!-- Recorrido en curso -->
+    <string name="titulo_recorrido_en_curso">Recorrido en curso</string>
+    <string name="cd_finalizar_recorrido">Finalizar recorrido</string>
+    <string name="cd_centrar_mapa">Centrar en mi ubicación</string>
+    <string name="estado_en_ruta">En ruta</string>
+    <string name="registrando_ubicacion">Registrando ubicación cada 5 segundos…</string>
+    <string name="esperando_gps">Esperando señal GPS…</string>
+    <string name="puntos_pendientes">Sin conexión: %1$d puntos por enviar</string>
+    <string name="coordenadas_actuales">Coordenadas actuales</string>
+    <string name="tiempo_transcurrido">Tiempo transcurrido</string>
+    <string name="coordenadas_formato">%1$.4f, %2$.4f</string>
+    <string name="sin_coordenadas">--, --</string>
+    <string name="tiempo_cero">00:00:00</string>
+
+    <!-- Finalizar recorrido -->
+    <string name="titulo_finalizar_recorrido">Finalizar recorrido</string>
+    <string name="label_fecha_hora_inicio">Fecha y hora de inicio</string>
+    <string name="label_observacion">Observación del recorrido *</string>
+    <string name="hint_observacion">Ingrese una observación…</string>
+    <string name="btn_finalizar_recorrido">FINALIZAR RECORRIDO</string>
+    <string name="finalizando">Finalizando…</string>
+    <string name="finalizar_titulo">¿Finalizar recorrido?</string>
+    <string name="finalizar_mensaje">Una vez confirmado, se registrará la hora de finalización y se detendrá el registro de coordenadas.</string>
+    <string name="observacion_obligatoria">Ingresa una observación del recorrido.</string>
+    <string name="recorrido_finalizado">El recorrido se cerró correctamente.</string>
+
+    <!-- Historial y detalle -->
+    <string name="titulo_historial">Historial de recorridos</string>
+    <string name="titulo_detalle_recorrido">Detalle del recorrido</string>
+    <string name="horas_rango">%1$s - %2$s</string>
+    <string name="fecha_horas">%1$s    %2$s</string>
+    <string name="zona_vehiculo">%1$s  |  %2$s</string>
+    <string name="estado_completado">Completado</string>
+    <string name="estado_en_curso">En curso</string>
+    <string name="estado_cancelado">Cancelado</string>
+    <string name="sin_recorridos">Aún no tienes recorridos registrados.</string>
+    <string name="label_inicio">Inicio</string>
+    <string name="label_fin">Fin</string>
+    <string name="label_observacion_detalle">Observación</string>
+    <string name="sin_observacion">Sin observación.</string>
+    <string name="btn_ver_en_mapa">Ver recorrido en mapa</string>
+    <string name="sin_trayectoria">Este recorrido no tiene coordenadas registradas.</string>
+
+    <!-- Notificación del rastreo -->
+    <string name="rastreo_canal">Recorrido en curso</string>
+    <string name="rastreo_notificacion_titulo">Recorrido en curso</string>
+    <string name="rastreo_notificacion_texto">Registrando la ubicación del vehículo…</string>
 </resources>

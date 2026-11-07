@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_conductor"
+    app:startDestination="@id/programacionesFragment">
+
+    <!-- 2. Mis programaciones -->
+    <fragment
+        android:id="@+id/programacionesFragment"
+        android:name="com.example.rsu_moviles.ui.conductor.ProgramacionesFragment"
+        android:label="@string/titulo_mis_programaciones"
+        tools:layout="@layout/fragment_programaciones" />
+
+    <!-- 3 y 4. Programación de hoy y validación de asistencia -->
+    <fragment
+        android:id="@+id/programacionHoyFragment"
+        android:name="com.example.rsu_moviles.ui.conductor.ProgramacionHoyFragment"
+        android:label="@string/titulo_programacion_hoy"
+        tools:layout="@layout/fragment_programacion_hoy">
+
+        <action
+            android:id="@+id/action_hoy_a_recorridoEnCurso"
+            app:destination="@id/recorridoEnCursoFragment" />
+    </fragment>
+
+    <!-- 5. Recorrido en curso -->
+    <fragment
+        android:id="@+id/recorridoEnCursoFragment"
+        android:name="com.example.rsu_moviles.ui.conductor.RecorridoEnCursoFragment"
+        android:label="@string/titulo_recorrido_en_curso"
+        tools:layout="@layout/fragment_recorrido_en_curso">
+
+        <argument
+            android:name="recorridoId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_recorridoEnCurso_a_finalizar"
+            app:destination="@id/finalizarRecorridoFragment" />
+    </fragment>
+
+    <!-- 6 y 7. Finalizar recorrido y confirmación -->
+    <fragment
+        android:id="@+id/finalizarRecorridoFragment"
+        android:name="com.example.rsu_moviles.ui.conductor.FinalizarRecorridoFragment"
+        android:label="@string/titulo_finalizar_recorrido"
+        tools:layout="@layout/fragment_finalizar_recorrido">
+
+        <!-- Al terminar vuelve a "Hoy" y cambia a la pestaña Historial (ver FinalizarRecorridoFragment) -->
+        <argument
+            android:name="recorridoId"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- 8. Historial de recorridos -->
+    <fragment
+        android:id="@+id/historialFragment"
+        android:name="com.example.rsu_moviles.ui.conductor.HistorialFragment"
+        android:label="@string/titulo_historial"
+        tools:layout="@layout/fragment_historial">
+
+        <action
+            android:id="@+id/action_historial_a_detalle"
+            app:destination="@id/detalleRecorridoFragment" />
+    </fragment>
+
+    <!-- 9. Detalle del recorrido -->
+    <fragment
+        android:id="@+id/detalleRecorridoFragment"
+        android:name="com.example.rsu_moviles.ui.conductor.DetalleRecorridoFragment"
+        android:label="@string/titulo_detalle_recorrido"
+        tools:layout="@layout/fragment_detalle_recorrido">
+
+        <argument
+            android:name="recorridoId"
+            app:argType="integer" />
+    </fragment>
+</navigation>

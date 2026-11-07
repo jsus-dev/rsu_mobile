@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de una programación: bloque de fecha + zona, vehículo, turno y días -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Recolecta.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/espacio_m"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/espacio_m">
+
+        <LinearLayout
+            android:layout_width="@dimen/bloque_fecha"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_bloque_fecha"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/espacio_s">
+
+            <TextView
+                android:id="@+id/tvDia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texto_titulo"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texto_pequeno"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAnio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="@dimen/texto_pequeno" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espacio_m"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvZona"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_ubicacion"
+                android:drawablePadding="@dimen/espacio_xs"
+                android:drawableTint="@color/primary"
+                android:gravity="center_vertical"
+                android:textColor="@color/dark"
+                android:textSize="@dimen/texto_cuerpo"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvVehiculo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:textColor="@color/muted"
+                android:textSize="@dimen/texto_secundario" />
+
+            <TextView
+                android:id="@+id/tvTurno"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/muted"
+                android:textSize="@dimen/texto_secundario" />
+
+            <TextView
+                android:id="@+id/tvDias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/muted"
+                android:textSize="@dimen/texto_secundario" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/icono_m"
+            android:layout_height="@dimen/icono_m"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron"
+            app:tint="@color/muted" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

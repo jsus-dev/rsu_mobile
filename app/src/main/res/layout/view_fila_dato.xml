@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila con ícono, etiqueta y valor (Zona, Vehículo, Ayudantes, Turno...) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/espacio_s">
+
+    <ImageView
+        android:id="@+id/ivIcono"
+        android:layout_width="@dimen/icono_m"
+        android:layout_height="@dimen/icono_m"
+        android:layout_marginTop="@dimen/espacio_xs"
+        android:importantForAccessibility="no"
+        app:tint="@color/primary" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espacio_m"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvEtiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/muted"
+            android:textSize="@dimen/texto_pequeno" />
+
+        <TextView
+            android:id="@+id/tvValor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_cuerpo"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

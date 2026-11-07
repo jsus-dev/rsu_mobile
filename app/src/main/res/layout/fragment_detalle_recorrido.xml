@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 9. Detalle del recorrido: trayectoria real en el mapa, datos del servicio y observación -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_m">
+
+        <include
+            android:id="@+id/alerta"
+            layout="@layout/view_alerta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/espacio_s" />
+
+        <!-- Encabezado -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Recolecta.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/espacio_m">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvFechaHoras"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_calendario"
+                        android:drawablePadding="@dimen/espacio_s"
+                        android:drawableTint="@color/primary"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/dark"
+                        android:textSize="@dimen/texto_secundario"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvZonaVehiculo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:drawableStart="@drawable/ic_ubicacion"
+                        android:drawablePadding="@dimen/espacio_s"
+                        android:drawableTint="@color/primary"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/dark"
+                        android:textSize="@dimen/texto_secundario" />
+
+                    <TextView
+                        android:id="@+id/tvAyudantes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:drawableStart="@drawable/ic_persona"
+                        android:drawablePadding="@dimen/espacio_s"
+                        android:drawableTint="@color/primary"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/muted"
+                        android:textSize="@dimen/texto_secundario" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvEstado"
+                    style="@style/Widget.Recolecta.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Mapa con la trayectoria -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMapa"
+            style="@style/Widget.Recolecta.Card"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/mapa_alto_detalle"
+            android:layout_marginTop="@dimen/espacio_m">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <org.osmdroid.views.MapView
+                    android:id="@+id/mapa"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/tvSinTrayectoria"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:background="@color/white"
+                    android:gravity="center"
+                    android:padding="@dimen/espacio_s"
+                    android:text="@string/sin_trayectoria"
+                    android:textColor="@color/muted"
+                    android:textSize="@dimen/texto_pequeno"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/btnCentrar"
+                    android:layout_width="@dimen/boton_mapa"
+                    android:layout_height="@dimen/boton_mapa"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="@dimen/espacio_m"
+                    android:background="@drawable/bg_boton_mapa"
+                    android:contentDescription="@string/cd_centrar_mapa"
+                    android:src="@drawable/ic_mi_ubicacion"
+                    app:tint="@color/dark" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Inicio y fin -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Recolecta.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/espacio_m">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_check_circulo"
+                        android:drawablePadding="@dimen/espacio_xs"
+                        android:drawableTint="@color/primary"
+                        android:gravity="center_vertical"
+                        android:text="@string/label_inicio"
+                        android:textColor="@color/muted"
+                        android:textSize="@dimen/texto_pequeno" />
+
+                    <TextView
+                        android:id="@+id/tvHoraInicio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/dark"
+                        android:textSize="@dimen/texto_cuerpo"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_ubicacion"
+                        android:drawablePadding="@dimen/espacio_xs"
+                        android:drawableTint="@color/danger"
+                        android:gravity="center_vertical"
+                        android:text="@string/label_fin"
+                        android:textColor="@color/muted"
+                        android:textSize="@dimen/texto_pequeno" />
+
+                    <TextView
+                        android:id="@+id/tvHoraFin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/dark"
+                        android:textSize="@dimen/texto_cuerpo"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Observación -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Recolecta.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/espacio_m">
+
+                <TextView
+                    style="@style/Widget.Recolecta.Seccion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_observacion_detalle" />
+
+                <TextView
+                    android:id="@+id/tvObservacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_xs"
+                    android:textColor="@color/muted"
+                    android:textSize="@dimen/texto_secundario" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVerMapa"
+            style="@style/Widget.Recolecta.Button.Primario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:text="@string/btn_ver_en_mapa" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

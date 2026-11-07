@@ -25,7 +25,7 @@ public class LoginViewModel extends ViewModel {
     public LiveData<String> getError() { return error; }
     public LiveData<LoginResponse> getLoginExitoso() { return loginExitoso; }
 
-    public void login(String email, String password) {
+    public void login(String email, String password, boolean esTrabajador) {
         error.setValue(null); // oculta el error del intento anterior
 
         // Validaciones locales: no tiene sentido llamar al servidor si faltan datos
@@ -40,7 +40,7 @@ public class LoginViewModel extends ViewModel {
 
         cargando.setValue(true);
 
-        repository.login(new LoginRequest(email, password), new RepositoryCallback<LoginResponse>() {
+        RepositoryCallback<LoginResponse> alTerminar = new RepositoryCallback<LoginResponse>() {
             @Override
             public void onSuccess(LoginResponse data) {
                 cargando.setValue(false);
@@ -52,6 +52,13 @@ public class LoginViewModel extends ViewModel {
                 cargando.setValue(false);
                 error.setValue(mensaje);
             }
-        });
+        };
+
+        LoginRequest request = new LoginRequest(email, password);
+        if (esTrabajador) {
+            repository.loginTrabajador(request, alTerminar);   // API real
+        } else {
+            repository.login(request, alTerminar);             // mock
+        }
     }
 }

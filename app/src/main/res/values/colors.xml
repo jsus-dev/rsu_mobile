@@ -13,4 +13,6 @@
     <color name="muted">#64748B</color>          <!-- Texto secundario -->
 
     <color name="danger_soft">#FEF2F2</color>   <!-- Rojo suave para fondos de error -->
+    <color name="warning_soft">#FEF3C7</color>  <!-- Ámbar suave para avisos -->
+    <color name="ruta">#2563EB</color>          <!-- Línea de la trayectoria en el mapa -->
 </resources>

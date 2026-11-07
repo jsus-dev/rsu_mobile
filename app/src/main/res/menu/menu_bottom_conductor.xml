@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los id coinciden con los destinos de nav_conductor para que NavigationUI los enlace -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/programacionesFragment"
+        android:icon="@drawable/ic_lista"
+        android:title="@string/menu_programaciones" />
+    <item
+        android:id="@+id/programacionHoyFragment"
+        android:icon="@drawable/ic_hoy"
+        android:title="@string/menu_hoy" />
+    <item
+        android:id="@+id/historialFragment"
+        android:icon="@drawable/ic_historial"
+        android:title="@string/menu_historial" />
+</menu>

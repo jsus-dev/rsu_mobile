@@ -5,7 +5,10 @@ import android.os.Looper;
 
 import com.example.rsu_moviles.data.mock.MockUsuarios;
 import com.example.rsu_moviles.data.model.Usuario;
+import com.example.rsu_moviles.data.network.ApiCallback;
+import com.example.rsu_moviles.data.network.ApiClient;
 import com.example.rsu_moviles.data.network.request.LoginRequest;
+import com.example.rsu_moviles.data.network.response.ConductorResponses;
 import com.example.rsu_moviles.data.network.request.RegistroRequest;
 import com.example.rsu_moviles.data.network.response.LoginResponse;
 import com.example.rsu_moviles.utils.Constantes;
@@ -14,6 +17,22 @@ public class AuthRepository {
     private static final long DEMORA_MOCK_MS = 800;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
+    // Trabajador municipal (conductor): API real de la web
+    public void loginTrabajador(LoginRequest request, RepositoryCallback<LoginResponse> callback) {
+        ApiClient.api().login(request).enqueue(new ApiCallback<>(new RepositoryCallback<ConductorResponses.Login>() {
+            @Override
+            public void onSuccess(ConductorResponses.Login data) {
+                callback.onSuccess(new LoginResponse(data.getToken(), Constantes.ROL_CONDUCTOR, data.getConductor()));
+            }
+
+            @Override
+            public void onError(String mensaje) {
+                callback.onError(mensaje);
+            }
+        }, false));
+    }
+
+    // Ciudadano: sigue con datos mock hasta que exista su API
     public void login(LoginRequest request, RepositoryCallback<LoginResponse> callback) {
         // MOCK. Con la API real esto será: api.login(request).enqueue(...)
         handler.postDelayed(() -> {

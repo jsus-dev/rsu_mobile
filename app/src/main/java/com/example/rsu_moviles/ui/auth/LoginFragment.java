@@ -1,5 +1,6 @@
 package com.example.rsu_moviles.ui.auth;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -16,6 +17,7 @@ import android.widget.Toast;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.databinding.FragmentLoginBinding;
+import com.example.rsu_moviles.ui.conductor.ConductorActivity;
 import com.example.rsu_moviles.utils.Constantes;
 
 public class LoginFragment extends Fragment {
@@ -39,6 +41,7 @@ public class LoginFragment extends Fragment {
 
         tipoAcceso = Constantes.TIPO_CIUDADANO;
         if (getArguments() != null) {
+            tipoAcceso = getArguments().getString(Constantes.ARG_TIPO_ACCESO, Constantes.TIPO_CIUDADANO);
             String emailPrevio = getArguments().getString(Constantes.ARG_EMAIL);
             if (emailPrevio != null) {
                 binding.etEmail.setText(emailPrevio);
@@ -75,7 +78,7 @@ public class LoginFragment extends Fragment {
                     ? binding.etEmail.getText().toString().trim() : "";
             String password = binding.etPassword.getText() != null
                     ? binding.etPassword.getText().toString() : "";
-            viewModel.login(email, password);
+            viewModel.login(email, password, Constantes.TIPO_TRABAJADOR.equals(tipoAcceso));
         });
 
         binding.tvOlvidaste.setOnClickListener(v -> {
@@ -107,14 +110,24 @@ public class LoginFragment extends Fragment {
 
         // Login exitoso: guardar la sesión
         viewModel.getLoginExitoso().observe(getViewLifecycleOwner(), respuesta -> {
-            SessionManager.getInstance(requireContext())
-                    .guardarSesion(respuesta.getToken(), respuesta.getRol());
+            if (respuesta == null) {
+                return;
+            }
+            SessionManager sesion = SessionManager.getInstance(requireContext());
+            sesion.guardarSesion(respuesta.getToken(), respuesta.getRol());
+
+            if (Constantes.ROL_CONDUCTOR.equals(respuesta.getRol()) && respuesta.getConductor() != null) {
+                sesion.guardarConductor(respuesta.getConductor());
+                startActivity(new Intent(requireContext(), ConductorActivity.class));
+                requireActivity().finish();
+                return;
+            }
 
             Toast.makeText(requireContext(),
                     getString(R.string.login_exito_mock, respuesta.getRol()),
                     Toast.LENGTH_SHORT).show();
 
-            // Más adelante: abrir ConductorActivity o CiudadanoActivity según el rol
+            // Más adelante: abrir CiudadanoActivity
         });
     }
 

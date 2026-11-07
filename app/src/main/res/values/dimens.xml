@@ -12,6 +12,13 @@
     <dimen name="logo_bienvenida">120dp</dimen>
     <dimen name="icono_tarjeta">64dp</dimen>
     <dimen name="radio_tarjeta">12dp</dimen>
+    <dimen name="icono_s">20dp</dimen>
+    <dimen name="icono_m">24dp</dimen>
+    <dimen name="icono_avatar">48dp</dimen>
+    <dimen name="bloque_fecha">64dp</dimen>
+    <dimen name="boton_mapa">48dp</dimen>
+    <dimen name="mapa_alto_detalle">280dp</dimen>
+    <dimen name="observacion_alto">110dp</dimen>
 
     <!-- Tipografía -->
     <dimen name="texto_titulo_app">32sp</dimen>

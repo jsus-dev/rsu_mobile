@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de asistencia: persona + estado (Presente / Sin marcar) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/espacio_s">
+
+    <ImageView
+        android:id="@+id/ivRol"
+        android:layout_width="@dimen/icono_s"
+        android:layout_height="@dimen/icono_s"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_persona"
+        app:tint="@color/primary" />
+
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espacio_m"
+        android:layout_weight="1"
+        android:textColor="@color/dark"
+        android:textSize="@dimen/texto_secundario" />
+
+    <TextView
+        android:id="@+id/tvEstadoAsistencia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="@dimen/espacio_xs"
+        android:gravity="center_vertical"
+        android:textSize="@dimen/texto_secundario"
+        android:textStyle="bold" />
+</LinearLayout>

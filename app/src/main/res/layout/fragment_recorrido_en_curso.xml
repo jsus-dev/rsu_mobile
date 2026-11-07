@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 5. Recorrido en curso: mapa en tiempo real, GPS cada 5 segundos -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Zona, vehículo, ayudantes y estado -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/espacio_m"
+        android:paddingVertical="@dimen/espacio_s">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/filaZona"
+                layout="@layout/view_fila_dato"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/filaVehiculo"
+                layout="@layout/view_fila_dato"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/filaAyudantes"
+                layout="@layout/view_fila_dato"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvEnRuta"
+                style="@style/Widget.Recolecta.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_exito"
+                android:text="@string/estado_en_ruta"
+                android:textColor="@color/primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border" />
+
+    <!-- Mapa -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapa"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageButton
+            android:id="@+id/btnCentrar"
+            android:layout_width="@dimen/boton_mapa"
+            android:layout_height="@dimen/boton_mapa"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/espacio_m"
+            android:background="@drawable/bg_boton_mapa"
+            android:contentDescription="@string/cd_centrar_mapa"
+            android:src="@drawable/ic_mi_ubicacion"
+            app:tint="@color/dark" />
+    </FrameLayout>
+
+    <!-- Estado del registro de ubicación -->
+    <TextView
+        android:id="@+id/tvRegistrando"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/primary_soft"
+        android:drawableStart="@drawable/ic_check_circulo"
+        android:drawablePadding="@dimen/espacio_s"
+        android:drawableTint="@color/primary"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/espacio_m"
+        android:paddingVertical="@dimen/espacio_s"
+        android:text="@string/esperando_gps"
+        android:textColor="@color/dark"
+        android:textSize="@dimen/texto_secundario" />
+
+    <!-- Coordenadas y tiempo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="horizontal"
+        android:padding="@dimen/espacio_m">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/icono_m"
+                android:layout_height="@dimen/icono_m"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_ubicacion"
+                app:tint="@color/primary" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/espacio_s"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvCoordenadas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sin_coordenadas"
+                    android:textColor="@color/dark"
+                    android:textSize="@dimen/texto_secundario"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/coordenadas_actuales"
+                    android:textColor="@color/muted"
+                    android:textSize="@dimen/texto_pequeno" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/icono_m"
+                android:layout_height="@dimen/icono_m"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_reloj"
+                app:tint="@color/primary" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/espacio_s"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTiempo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tiempo_cero"
+                    android:textColor="@color/dark"
+                    android:textSize="@dimen/texto_secundario"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tiempo_transcurrido"
+                    android:textColor="@color/muted"
+                    android:textSize="@dimen/texto_pequeno" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
