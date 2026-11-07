@@ -43,6 +43,7 @@ import java.util.List;
 public class RastreoRecorridoService extends Service {
     public static final long INTERVALO_MS = 5000;
     private static final long LECTURA_VALIDA_MS = 60_000;
+    private static final float DISTANCIA_MINIMA_M = 5f;   // por debajo se considera que no se movió
 
     private static final String ACCION_INICIAR = "rastreo.INICIAR";
     private static final String ACCION_DETENER = "rastreo.DETENER";
@@ -161,6 +162,11 @@ public class RastreoRecorridoService extends Service {
     private void registrarPunto() {
         // Una lectura de hace más de un minuto (p. ej. la última conocida al arrancar) no es la posición actual
         if (ultimaLectura == null || System.currentTimeMillis() - ultimaLectura.getTime() > LECTURA_VALIDA_MS) {
+            return;
+        }
+        // Vehículo detenido: la misma posición no se vuelve a registrar; solo cuando se mueve.
+        // Se usa un margen porque, aun quieto, el GPS varía unos metros entre lecturas.
+        if (RastreoEstado.get().sinMovimiento(ultimaLectura.getLatitude(), ultimaLectura.getLongitude(), DISTANCIA_MINIMA_M)) {
             return;
         }
         RastreoEstado.get().agregar(new Coordenada(

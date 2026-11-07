@@ -1,5 +1,7 @@
 package com.example.rsu_moviles.service;
 
+import android.location.Location;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -28,6 +30,7 @@ public final class RastreoEstado {
     private final MutableLiveData<Boolean> activo = new MutableLiveData<>(false);
     private final List<Coordenada> pendientes = new ArrayList<>();
     private int recorridoId;
+    private Coordenada ultimoRegistrado;   // para no repetir el punto si el vehículo no se movió
 
     private RastreoEstado() { }
 
@@ -48,11 +51,21 @@ public final class RastreoEstado {
         puntos.addAll(pendientes);
         trayectoria.postValue(puntos);
         if (!puntos.isEmpty()) {
-            ultimaUbicacion.postValue(puntos.get(puntos.size() - 1));
+            ultimoRegistrado = puntos.get(puntos.size() - 1);
+            ultimaUbicacion.postValue(ultimoRegistrado);
         }
     }
 
+    // ¿El punto está a menos de "metros" del último registrado? (vehículo detenido)
+    public synchronized boolean sinMovimiento(double latitud, double longitud, float metros) {
+        if (ultimoRegistrado == null) return false;
+        float[] distancia = new float[1];
+        Location.distanceBetween(ultimoRegistrado.getLatitud(), ultimoRegistrado.getLongitud(), latitud, longitud, distancia);
+        return distancia[0] < metros;
+    }
+
     public synchronized void agregar(Coordenada punto) {
+        ultimoRegistrado = punto;
         pendientes.add(punto);
         if (pendientes.size() > MAX_PENDIENTES) {
             pendientes.remove(0);
@@ -85,6 +98,7 @@ public final class RastreoEstado {
     public synchronized void limpiar() {
         pendientes.clear();
         recorridoId = 0;
+        ultimoRegistrado = null;
         trayectoria.postValue(new ArrayList<>());
         ultimaUbicacion.postValue(null);
     }
