@@ -1,5 +1,6 @@
 package com.example.rsu_moviles.data.model;
 
+import com.example.rsu_moviles.utils.FechaUtils;
 import com.google.gson.annotations.SerializedName;
 
 import java.util.ArrayList;
@@ -18,6 +19,9 @@ public class Programacion {
 
     @SerializedName("fecha_termino")
     private String fechaTermino;     // yyyy-MM-dd
+
+    @SerializedName("fecha")
+    private String fecha;            // día concreto de la lista "Mis Programaciones" (yyyy-MM-dd)
 
     @SerializedName("dias_semana")
     private List<String> diasSemana;
@@ -38,6 +42,8 @@ public class Programacion {
     public String getEstado() { return estado; }
     public String getFechaInicio() { return fechaInicio; }
     public String getFechaTermino() { return fechaTermino; }
+    public String getFecha() { return fecha != null ? fecha : fechaInicio; }
+    public boolean esHoy() { return FechaUtils.hoy().equals(getFecha()); }
     public List<String> getDiasSemana() { return diasSemana != null ? diasSemana : new ArrayList<>(); }
     public Zona getZona() { return zona; }
     public Vehiculo getVehiculo() { return vehiculo; }

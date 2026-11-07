@@ -44,6 +44,17 @@ public final class FechaUtils {
         return capitalizar(new SimpleDateFormat("EEEE, d 'de' MMMM 'de' yyyy", ES).format(d));
     }
 
+    // Fecha de hoy en el formato de la API: "2026-11-07"
+    public static String hoy() {
+        return new SimpleDateFormat(PATRON_FECHA, Locale.US).format(new Date());
+    }
+
+    // "Lunes"
+    public static String diaSemana(String fecha) {
+        Date d = desdeFecha(fecha);
+        return d == null ? "" : capitalizar(new SimpleDateFormat("EEEE", ES).format(d));
+    }
+
     // "27/10/2026"
     public static String fechaCorta(String fecha) {
         Date d = desdeFecha(fecha);

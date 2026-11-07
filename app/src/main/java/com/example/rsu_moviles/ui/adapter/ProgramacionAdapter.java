@@ -46,9 +46,9 @@ public class ProgramacionAdapter extends RecyclerView.Adapter<ProgramacionAdapte
         ItemProgramacionBinding b = holder.binding;
         Context context = b.getRoot().getContext();
 
-        b.tvDia.setText(FechaUtils.dia(p.getFechaInicio()));
-        b.tvMes.setText(FechaUtils.mesCorto(p.getFechaInicio()));
-        b.tvAnio.setText(FechaUtils.anio(p.getFechaInicio()));
+        b.tvDia.setText(FechaUtils.dia(p.getFecha()));
+        b.tvMes.setText(FechaUtils.mesCorto(p.getFecha()));
+        b.tvAnio.setText(FechaUtils.anio(p.getFecha()));
         b.tvZona.setText(p.getZona() != null ? p.getZona().getNombre() : "—");
 
         Programacion.Vehiculo v = p.getVehiculo();
@@ -57,7 +57,9 @@ public class ProgramacionAdapter extends RecyclerView.Adapter<ProgramacionAdapte
         Programacion.Turno t = p.getTurno();
         b.tvTurno.setText(t != null ? context.getString(R.string.turno_con_horas, t.getNombre(), t.getHoraInicio(), t.getHoraFin()) : "—");
 
-        b.tvDias.setText(FechaUtils.diasAbreviados(p.getDiasSemana()));
+        String diaSemana = FechaUtils.diaSemana(p.getFecha());
+        b.tvDias.setText(p.esHoy() ? context.getString(R.string.programacion_hoy, diaSemana) : diaSemana);
+        b.tvDias.setTextColor(context.getColor(p.esHoy() ? R.color.primary : R.color.muted));
         b.getRoot().setOnClickListener(view -> alTocar.alTocar(p));
     }
 

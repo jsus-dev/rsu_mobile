@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,6 +17,7 @@ import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.model.Conductor;
 import com.example.rsu_moviles.databinding.FragmentProgramacionesBinding;
 import com.example.rsu_moviles.ui.adapter.ProgramacionAdapter;
+import com.example.rsu_moviles.utils.FechaUtils;
 
 // 2. Lista de programaciones del conductor, ordenadas por fecha
 public class ProgramacionesFragment extends Fragment {
@@ -40,9 +42,16 @@ public class ProgramacionesFragment extends Fragment {
             binding.tvDni.setText(getString(R.string.conductor_dni, conductor.getDni()));
         }
 
-        // Tocar una programación lleva a la pantalla de hoy, donde se inicia el recorrido
-        ProgramacionAdapter adapter = new ProgramacionAdapter(p ->
-                ((ConductorActivity) requireActivity()).irAPestana(R.id.programacionHoyFragment));
+        // La de hoy lleva a la pantalla donde se inicia el recorrido; las de otros días solo se informan
+        ProgramacionAdapter adapter = new ProgramacionAdapter(p -> {
+            if (p.esHoy()) {
+                ((ConductorActivity) requireActivity()).irAPestana(R.id.programacionHoyFragment);
+            } else {
+                Toast.makeText(requireContext(),
+                        getString(R.string.programacion_otro_dia, FechaUtils.fechaLarga(p.getFecha())),
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
         binding.rvProgramaciones.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvProgramaciones.setAdapter(adapter);
 

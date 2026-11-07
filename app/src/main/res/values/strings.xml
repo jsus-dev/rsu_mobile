@@ -79,7 +79,9 @@
     <string name="seccion_programaciones">Programaciones</string>
     <string name="vehiculo_con_placa">Vehículo: %1$s (%2$s)</string>
     <string name="turno_con_horas">Turno: %1$s (%2$s - %3$s)</string>
-    <string name="sin_programaciones">No tienes programaciones vigentes.</string>
+    <string name="programacion_hoy">Hoy · %1$s</string>
+    <string name="programacion_otro_dia">Programación para el %1$s. Podrás iniciarla ese día.</string>
+    <string name="sin_programaciones">No tienes programaciones para hoy ni para los próximos días.</string>
 
     <!-- Programación de hoy -->
     <string name="titulo_programacion_hoy">Programación de Hoy</string>
