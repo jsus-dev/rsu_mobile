@@ -7,6 +7,10 @@
         <item name="colorPrimaryContainer">@color/primary_soft</item>
         <item name="colorOnPrimaryContainer">@color/dark</item>
 
+        <!-- Color secundario / indicadores de selección -->
+        <item name="colorSecondaryContainer">@color/primary_soft</item>
+        <item name="colorOnSecondaryContainer">@color/primary</item>
+
         <!-- Errores y alertas -->
         <item name="colorError">@color/danger</item>
         <item name="colorOnError">@color/white</item>

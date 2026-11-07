@@ -1,5 +1,6 @@
 package com.example.rsu_moviles.data.model;
 
+import androidx.annotation.NonNull;
 import com.google.gson.annotations.SerializedName;
 
 public class Distrito {
@@ -19,5 +20,11 @@ public class Distrito {
     }
     public String getNombre() {
         return nombre;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return nombre != null ? nombre : "";
     }
 }

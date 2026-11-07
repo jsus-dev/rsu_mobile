@@ -51,11 +51,12 @@ public class ConductorActivity extends AppCompatActivity {
         binding = ActivityConductorBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Íconos claros en la barra de estado: el fondo de arriba es verde
+        // Íconos claros en la barra de estado (arriba verde) e íconos oscuros en la de navegación (abajo blanco)
         WindowCompat.getInsetsController(getWindow(), binding.getRoot()).setAppearanceLightStatusBars(false);
+        WindowCompat.getInsetsController(getWindow(), binding.getRoot()).setAppearanceLightNavigationBars(true);
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
+            v.setPadding(barras.left, barras.top, barras.right, 0);
             return insets;
         });
 
