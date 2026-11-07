@@ -27,6 +27,13 @@
 
     <style name="Theme.RSU_MOVILES" parent="Base.Theme.RSU_MOVILES" />
 
+    <!-- Diálogo que ocupa toda la pantalla (mapa del recorrido ampliado) -->
+    <style name="Theme.Recolecta.PantallaCompleta" parent="Theme.RSU_MOVILES">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+
     <!-- ===== Estilos reutilizables ===== -->
 
     <!-- Botón principal: verde relleno ("Iniciar Sesión", "Ingresar", "Crear cuenta") -->

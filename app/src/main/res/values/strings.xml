@@ -145,10 +145,21 @@
     <string name="label_observacion_detalle">Observación</string>
     <string name="sin_observacion">Sin observación.</string>
     <string name="btn_ver_en_mapa">Ver recorrido en mapa</string>
+    <string name="cd_ampliar_mapa">Ver mapa en pantalla completa</string>
+    <string name="cd_cerrar_mapa">Cerrar mapa</string>
+    <string name="cd_acercar">Acercar</string>
+    <string name="cd_alejar">Alejar</string>
+    <string name="titulo_mapa_completo">%1$s · %2$s</string>
+    <string name="leyenda_mapa">Inicio (verde) · Fin (rojo) · Ruta (azul)</string>
     <string name="sin_trayectoria">Este recorrido no tiene coordenadas registradas.</string>
 
     <!-- Notificación del rastreo -->
     <string name="rastreo_canal">Recorrido en curso</string>
     <string name="rastreo_notificacion_titulo">Recorrido en curso</string>
     <string name="rastreo_notificacion_texto">Registrando la ubicación del vehículo…</string>
+
+    <plurals name="puntos_gps">
+        <item quantity="one">%d punto GPS</item>
+        <item quantity="other">%d puntos GPS</item>
+    </plurals>
 </resources>

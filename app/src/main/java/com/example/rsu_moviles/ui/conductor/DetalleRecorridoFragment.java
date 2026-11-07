@@ -49,10 +49,9 @@ public class DetalleRecorridoFragment extends Fragment {
 
         // Encuadrar la ruta completa y bajar hasta el mapa
         binding.btnCentrar.setOnClickListener(v -> MapaUtils.encuadrar(binding.mapa, trayectoria));
-        binding.btnVerMapa.setOnClickListener(v -> {
-            MapaUtils.encuadrar(binding.mapa, trayectoria);
-            binding.scroll.smoothScrollTo(0, binding.cardMapa.getTop());
-        });
+        // Ampliar: el recorrido en un mapa a pantalla completa
+        binding.btnAmpliar.setOnClickListener(v -> abrirMapaCompleto());
+        binding.btnVerMapa.setOnClickListener(v -> abrirMapaCompleto());
         // Arrastrar dentro del mapa mueve el mapa, no la pantalla
         binding.mapa.setOnTouchListener((v, evento) -> {
             v.getParent().requestDisallowInterceptTouchEvent(true);
@@ -97,6 +96,7 @@ public class DetalleRecorridoFragment extends Fragment {
         boolean hayPuntos = !trayectoria.isEmpty();
         binding.tvSinTrayectoria.setVisibility(hayPuntos ? View.GONE : View.VISIBLE);
         binding.btnCentrar.setVisibility(hayPuntos ? View.VISIBLE : View.GONE);
+        binding.btnAmpliar.setVisibility(hayPuntos ? View.VISIBLE : View.GONE);
         binding.btnVerMapa.setEnabled(hayPuntos);
         if (!hayPuntos) return;
 
@@ -109,6 +109,15 @@ public class DetalleRecorridoFragment extends Fragment {
                 R.drawable.ic_pin_fin, getString(R.string.label_fin)));
         MapaUtils.encuadrar(binding.mapa, trayectoria);
         binding.mapa.invalidate();
+    }
+
+    private void abrirMapaCompleto() {
+        if (trayectoria.isEmpty()) return;
+        Recorrido r = viewModel.getRecorrido().getValue();
+        String titulo = r != null
+                ? getString(R.string.horas_rango, FechaUtils.fechaCorta(r.getFecha()), FechaUtils.hora(r.getHoraInicio()))
+                : getString(R.string.titulo_detalle_recorrido);
+        MapaCompletoDialog.mostrar(getChildFragmentManager(), trayectoria, titulo);
     }
 
     @Override

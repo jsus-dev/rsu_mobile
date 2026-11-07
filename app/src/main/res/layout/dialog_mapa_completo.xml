@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa del recorrido a pantalla completa -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_bg">
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapaCompleto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Barra superior: cerrar + título -->
+    <LinearLayout
+        android:id="@+id/barraSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/espacio_m">
+
+        <ImageButton
+            android:id="@+id/btnCerrarMapa"
+            android:layout_width="@dimen/boton_mapa"
+            android:layout_height="@dimen/boton_mapa"
+            android:background="@drawable/bg_boton_mapa"
+            android:contentDescription="@string/cd_cerrar_mapa"
+            android:elevation="4dp"
+            android:src="@drawable/ic_cerrar"
+            app:tint="@color/dark" />
+
+        <TextView
+            android:id="@+id/tvTituloMapa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espacio_s"
+            android:background="@drawable/bg_etiqueta_mapa"
+            android:elevation="4dp"
+            android:paddingStart="@dimen/espacio_m"
+            android:paddingTop="@dimen/espacio_s"
+            android:paddingEnd="@dimen/espacio_m"
+            android:paddingBottom="@dimen/espacio_s"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_secundario"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Controles: acercar, alejar y centrar la ruta -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/espacio_m"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/btnAcercar"
+            android:layout_width="@dimen/boton_mapa"
+            android:layout_height="@dimen/boton_mapa"
+            android:background="@drawable/bg_boton_mapa"
+            android:contentDescription="@string/cd_acercar"
+            android:elevation="4dp"
+            android:src="@drawable/ic_mas"
+            app:tint="@color/dark" />
+
+        <ImageButton
+            android:id="@+id/btnAlejar"
+            android:layout_width="@dimen/boton_mapa"
+            android:layout_height="@dimen/boton_mapa"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:background="@drawable/bg_boton_mapa"
+            android:contentDescription="@string/cd_alejar"
+            android:elevation="4dp"
+            android:src="@drawable/ic_menos"
+            app:tint="@color/dark" />
+
+        <ImageButton
+            android:id="@+id/btnCentrarCompleto"
+            android:layout_width="@dimen/boton_mapa"
+            android:layout_height="@dimen/boton_mapa"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:background="@drawable/bg_boton_mapa"
+            android:contentDescription="@string/cd_centrar_mapa"
+            android:elevation="4dp"
+            android:src="@drawable/ic_mi_ubicacion"
+            app:tint="@color/primary" />
+    </LinearLayout>
+
+    <!-- Leyenda -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="@dimen/espacio_m"
+        android:background="@drawable/bg_etiqueta_mapa"
+        android:elevation="4dp"
+        android:paddingStart="@dimen/espacio_m"
+        android:paddingTop="@dimen/espacio_s"
+        android:paddingEnd="@dimen/espacio_m"
+        android:paddingBottom="@dimen/espacio_s"
+        android:text="@string/leyenda_mapa"
+        android:textColor="@color/muted"
+        android:textSize="@dimen/texto_pequeno" />
+</FrameLayout>

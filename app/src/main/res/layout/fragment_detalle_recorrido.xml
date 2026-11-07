@@ -114,6 +114,18 @@
                     android:visibility="gone" />
 
                 <ImageButton
+                    android:id="@+id/btnAmpliar"
+                    android:layout_width="@dimen/boton_mapa"
+                    android:layout_height="@dimen/boton_mapa"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/espacio_m"
+                    android:background="@drawable/bg_boton_mapa"
+                    android:contentDescription="@string/cd_ampliar_mapa"
+                    android:elevation="4dp"
+                    android:src="@drawable/ic_pantalla_completa"
+                    app:tint="@color/dark" />
+
+                <ImageButton
                     android:id="@+id/btnCentrar"
                     android:layout_width="@dimen/boton_mapa"
                     android:layout_height="@dimen/boton_mapa"
