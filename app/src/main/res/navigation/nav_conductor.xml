@@ -76,4 +76,11 @@
             android:name="recorridoId"
             app:argType="integer" />
     </fragment>
+
+    <!-- 10. Perfil del conductor -->
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="com.example.rsu_moviles.ui.conductor.PerfilFragment"
+        android:label="@string/titulo_perfil"
+        tools:layout="@layout/fragment_perfil" />
 </navigation>

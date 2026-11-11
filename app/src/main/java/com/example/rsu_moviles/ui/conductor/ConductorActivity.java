@@ -38,7 +38,7 @@ import java.util.Set;
 public class ConductorActivity extends AppCompatActivity {
 
     private static final Set<Integer> DESTINOS_PRINCIPALES = new HashSet<>(Arrays.asList(
-            R.id.programacionesFragment, R.id.programacionHoyFragment, R.id.historialFragment));
+            R.id.programacionesFragment, R.id.programacionHoyFragment, R.id.historialFragment, R.id.perfilFragment));
 
     private ActivityConductorBinding binding;
     private NavController navController;
@@ -107,8 +107,7 @@ public class ConductorActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_conductor, menu);
-        return true;
+        return super.onCreateOptionsMenu(menu);
     }
 
     @Override
@@ -120,7 +119,7 @@ public class ConductorActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    private void confirmarCierreDeSesion() {
+    public void confirmarCierreDeSesion() {
         if (sesion.getRecorridoEnCurso() != 0) {
             new MaterialAlertDialogBuilder(this)
                     .setMessage(R.string.cerrar_sesion_en_curso)
