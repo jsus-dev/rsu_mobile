@@ -15,8 +15,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.databinding.FragmentHistorialBinding;
 import com.example.rsu_moviles.ui.adapter.RecorridoAdapter;
+import com.example.rsu_moviles.utils.FechaUtils;
 
-// 8. Historial de recorridos realizados y su estado
+// 8. Mis recorridos realizados y su estado
 public class HistorialFragment extends Fragment {
 
     private FragmentHistorialBinding binding;
@@ -44,15 +45,25 @@ public class HistorialFragment extends Fragment {
         binding.swipe.setColorSchemeResources(R.color.primary);
         binding.swipe.setOnRefreshListener(viewModel::cargar);
         binding.vacio.btnReintentar.setOnClickListener(v -> viewModel.cargar());
-        BotonRecargar.agregar(this, viewModel::cargar);
 
         viewModel.getCargando().observe(getViewLifecycleOwner(), c -> binding.swipe.setRefreshing(c));
 
         viewModel.getRecorridos().observe(getViewLifecycleOwner(), lista -> {
             adapter.setItems(lista);
-            binding.vacio.getRoot().setVisibility(lista.isEmpty() ? View.VISIBLE : View.GONE);
+            boolean vacio = lista.isEmpty();
+            binding.vacio.getRoot().setVisibility(vacio ? View.VISIBLE : View.GONE);
             binding.vacio.tvMensajeVacio.setText(R.string.sin_recorridos);
             binding.vacio.btnReintentar.setVisibility(View.GONE);
+
+            if (!vacio) {
+                String mesAnio = FechaUtils.mesYAnio(lista.get(0).getFecha());
+                int count = lista.size();
+                String resumen = getString(count == 1 ? R.string.recorrido_resumen_singular : R.string.recorridos_resumen, mesAnio, count);
+                binding.tvResumenMes.setText(resumen);
+                binding.tvResumenMes.setVisibility(View.VISIBLE);
+            } else {
+                binding.tvResumenMes.setVisibility(View.GONE);
+            }
         });
 
         viewModel.getError().observe(getViewLifecycleOwner(), mensaje -> {

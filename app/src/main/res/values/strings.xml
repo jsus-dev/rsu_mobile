@@ -61,7 +61,7 @@
     <!-- ===== Conductor (Avance 08) ===== -->
     <string name="menu_programaciones">Programaciones</string>
     <string name="menu_hoy">Hoy</string>
-    <string name="menu_historial">Historial</string>
+    <string name="menu_historial">Recorridos</string>
     <string name="menu_perfil">Perfil</string>
     <string name="titulo_perfil">Mi perfil</string>
     <string name="label_dni">DNI</string>
@@ -140,7 +140,13 @@
     <string name="recorrido_finalizado">El recorrido se cerró correctamente.</string>
 
     <!-- Historial y detalle -->
-    <string name="titulo_historial">Historial de recorridos</string>
+    <string name="titulo_historial">Mis recorridos</string>
+    <string name="titulo_mis_recorridos">Mis recorridos</string>
+    <string name="recorridos_resumen">%1$s · %2$d recorridos</string>
+    <string name="recorrido_resumen_singular">%1$s · %2$d recorrido</string>
+    <string name="duracion_label">Duración</string>
+    <string name="sin_incidencias">Sin incidencias.</string>
+    <string name="label_observacion_mayus">OBSERVACIÓN</string>
     <string name="titulo_detalle_recorrido">Detalle del recorrido</string>
     <string name="horas_rango">%1$s - %2$s</string>
     <string name="fecha_horas">%1$s    %2$s</string>

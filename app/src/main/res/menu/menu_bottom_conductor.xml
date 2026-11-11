@@ -11,7 +11,7 @@
         android:title="@string/menu_hoy" />
     <item
         android:id="@+id/historialFragment"
-        android:icon="@drawable/ic_historial"
+        android:icon="@drawable/ic_route"
         android:title="@string/menu_historial" />
     <item
         android:id="@+id/perfilFragment"

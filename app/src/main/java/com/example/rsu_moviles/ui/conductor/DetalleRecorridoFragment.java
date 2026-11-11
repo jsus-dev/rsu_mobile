@@ -47,11 +47,10 @@ public class DetalleRecorridoFragment extends Fragment {
         binding.alerta.getRoot().setVisibility(View.GONE);
         MapaUtils.prepararMapa(binding.mapa);
 
-        // Encuadrar la ruta completa y bajar hasta el mapa
+        // Encuadrar la ruta completa
         binding.btnCentrar.setOnClickListener(v -> MapaUtils.encuadrar(binding.mapa, trayectoria));
         // Ampliar: el recorrido en un mapa a pantalla completa
         binding.btnAmpliar.setOnClickListener(v -> abrirMapaCompleto());
-        binding.btnVerMapa.setOnClickListener(v -> abrirMapaCompleto());
         // Arrastrar dentro del mapa mueve el mapa, no la pantalla
         binding.mapa.setOnTouchListener((v, evento) -> {
             v.getParent().requestDisallowInterceptTouchEvent(true);
@@ -70,22 +69,36 @@ public class DetalleRecorridoFragment extends Fragment {
     private void mostrar(Recorrido r) {
         if (r == null) return;
 
-        binding.tvFechaHoras.setText(getString(R.string.fecha_horas, FechaUtils.fechaCorta(r.getFecha()),
-                getString(R.string.horas_rango, FechaUtils.hora(r.getHoraInicio()), FechaUtils.hora(r.getHoraFin()))));
-        binding.tvZonaVehiculo.setText(getString(R.string.zona_vehiculo,
-                r.getZona() != null ? r.getZona().getNombre() : "—",
-                r.getVehiculo() != null ? r.getVehiculo().getNombre() : "—"));
+        // "Vie 06/11/2026"
+        binding.tvFecha.setText(FechaUtils.diaYFecha(r.getFecha()));
 
+        // "Zona Norte · Camión 01 (ABC-123)"
+        String zona = r.getZona() != null ? r.getZona().getNombre() : "—";
+        String vehiculoStr = "—";
+        if (r.getVehiculo() != null) {
+            vehiculoStr = r.getVehiculo().getPlaca() != null && !r.getVehiculo().getPlaca().isEmpty()
+                    ? getString(R.string.nombre_placa, r.getVehiculo().getNombre(), r.getVehiculo().getPlaca())
+                    : r.getVehiculo().getNombre();
+        }
+        binding.tvZonaVehiculo.setText(String.format("%s · %s", zona, vehiculoStr));
+
+        // Ayudantes: "Carlos López, Luis García"
         List<String> nombres = new ArrayList<>();
         for (Programacion.Persona p : r.getAyudantes()) nombres.add(p.getNombre());
         binding.tvAyudantes.setText(nombres.isEmpty() ? getString(R.string.sin_ayudantes) : String.join(", ", nombres));
+
+        // Chip Estado
         RecorridoAdapter.pintarEstado(binding.tvEstado, r.getEstado());
 
+        // Horas y Duración
         binding.tvHoraInicio.setText(FechaUtils.hora(r.getHoraInicio()));
         binding.tvHoraFin.setText(FechaUtils.hora(r.getHoraFin()));
+        binding.tvDuracion.setText(FechaUtils.duracionHorasMin(r.getHoraInicio(), r.getHoraFin()));
+
+        // Observación
         String observacion = r.getObservacion();
-        binding.tvObservacion.setText(observacion == null || observacion.isEmpty()
-                ? getString(R.string.sin_observacion) : observacion);
+        binding.tvObservacion.setText(observacion == null || observacion.trim().isEmpty()
+                ? getString(R.string.sin_incidencias) : observacion);
 
         dibujarTrayectoria(r);
     }
@@ -97,7 +110,6 @@ public class DetalleRecorridoFragment extends Fragment {
         binding.tvSinTrayectoria.setVisibility(hayPuntos ? View.GONE : View.VISIBLE);
         binding.btnCentrar.setVisibility(hayPuntos ? View.VISIBLE : View.GONE);
         binding.btnAmpliar.setVisibility(hayPuntos ? View.VISIBLE : View.GONE);
-        binding.btnVerMapa.setEnabled(hayPuntos);
         if (!hayPuntos) return;
 
         Polyline linea = MapaUtils.crearLinea(requireContext());

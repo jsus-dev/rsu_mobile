@@ -7,6 +7,9 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
 
@@ -65,6 +68,36 @@ public class MapaCompletoDialog extends DialogFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // Ajustar insets para respetar la barra de estado (status bar), notch/cámara y barra de navegación
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets barrasSuperiores = insets.getInsets(
+                    WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets barrasInferiores = insets.getInsets(
+                    WindowInsetsCompat.Type.navigationBars());
+
+            int paddingSuperior = Math.max(barrasSuperiores.top, 24);
+            ViewGroup.MarginLayoutParams paramsBarra = (ViewGroup.MarginLayoutParams) binding.barraSuperior.getLayoutParams();
+            if (paramsBarra != null) {
+                paramsBarra.topMargin = paddingSuperior + 8;
+                binding.barraSuperior.setLayoutParams(paramsBarra);
+            }
+
+            ViewGroup.MarginLayoutParams paramsControles = (ViewGroup.MarginLayoutParams) binding.contenedorControles.getLayoutParams();
+            if (paramsControles != null) {
+                paramsControles.bottomMargin = barrasInferiores.bottom + 16;
+                binding.contenedorControles.setLayoutParams(paramsControles);
+            }
+
+            ViewGroup.MarginLayoutParams paramsLeyenda = (ViewGroup.MarginLayoutParams) binding.tvLeyenda.getLayoutParams();
+            if (paramsLeyenda != null) {
+                paramsLeyenda.bottomMargin = barrasInferiores.bottom + 16;
+                binding.tvLeyenda.setLayoutParams(paramsLeyenda);
+            }
+
+            return insets;
+        });
+
         Bundle args = requireArguments();
         double[] latitudes = args.getDoubleArray(ARG_LATITUDES);
         double[] longitudes = args.getDoubleArray(ARG_LONGITUDES);

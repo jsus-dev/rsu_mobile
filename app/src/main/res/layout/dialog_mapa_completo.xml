@@ -2,6 +2,7 @@
 <!-- Mapa del recorrido a pantalla completa -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizMapaCompleto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/light_bg">
@@ -49,6 +50,7 @@
 
     <!-- Controles: acercar, alejar y centrar la ruta -->
     <LinearLayout
+        android:id="@+id/contenedorControles"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
@@ -90,6 +92,7 @@
 
     <!-- Leyenda -->
     <TextView
+        android:id="@+id/tvLeyenda"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|start"

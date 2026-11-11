@@ -47,18 +47,22 @@ public class RecorridoAdapter extends RecyclerView.Adapter<RecorridoAdapter.View
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Recorrido r = items.get(position);
         ItemRecorridoBinding b = holder.binding;
-        Context context = b.getRoot().getContext();
 
-        b.tvFecha.setText(FechaUtils.fechaCorta(r.getFecha()));
-        b.tvHoras.setText(context.getString(R.string.horas_rango, FechaUtils.hora(r.getHoraInicio()), FechaUtils.hora(r.getHoraFin())));
-        b.tvZonaVehiculo.setText(context.getString(R.string.zona_vehiculo,
-                r.getZona() != null ? r.getZona().getNombre() : "—",
-                r.getVehiculo() != null ? r.getVehiculo().getNombre() : "—"));
+        b.tvFecha.setText(FechaUtils.diaYFecha(r.getFecha()));
+
+        String horaInicio = FechaUtils.hora(r.getHoraInicio());
+        String horaFin = FechaUtils.hora(r.getHoraFin());
+        String duracion = FechaUtils.duracionHorasMin(r.getHoraInicio(), r.getHoraFin());
+        b.tvHorasDuracion.setText(String.format("%s – %s · %s", horaInicio, horaFin, duracion));
+
+        String zona = r.getZona() != null ? r.getZona().getNombre() : "—";
+        String vehiculo = r.getVehiculo() != null ? r.getVehiculo().getNombre() : "—";
+        b.tvZonaVehiculo.setText(String.format("%s · %s", zona, vehiculo));
+
         pintarEstado(b.tvEstado, r.getEstado());
         b.getRoot().setOnClickListener(v -> alTocar.alTocar(r));
     }
 
-    // Chip de estado reutilizado también en el detalle
     public static void pintarEstado(TextView chip, String estado) {
         Context context = chip.getContext();
         int texto;

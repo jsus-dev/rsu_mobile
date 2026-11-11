@@ -90,6 +90,38 @@ public final class FechaUtils {
         return d == null ? "" : new SimpleDateFormat("dd/MM/yyyy - HH:mm", ES).format(d);
     }
 
+    // "Vie 06/11/2026"
+    public static String diaYFecha(String fecha) {
+        Date d = desdeFecha(fecha);
+        if (d == null) return "";
+        String dia = capitalizar(new SimpleDateFormat("EEE", ES).format(d)).replace(".", "");
+        String f = new SimpleDateFormat("dd/MM/yyyy", ES).format(d);
+        return dia + " " + f;
+    }
+
+    // "Noviembre 2026"
+    public static String mesYAnio(String fecha) {
+        Date d = desdeFecha(fecha);
+        if (d == null) return "";
+        return capitalizar(new SimpleDateFormat("MMMM yyyy", ES).format(d));
+    }
+
+    // "7 h 53 min" a partir de dos ISO 8601
+    public static String duracionHorasMin(String isoInicio, String isoFin) {
+        Date inicio = desdeIso(isoInicio);
+        Date fin = desdeIso(isoFin);
+        if (inicio == null || fin == null) return "--";
+        long diffMs = fin.getTime() - inicio.getTime();
+        if (diffMs < 0) diffMs = 0;
+        long horas = diffMs / (1000 * 60 * 60);
+        long mins = (diffMs % (1000 * 60 * 60)) / (1000 * 60);
+        if (horas > 0) {
+            return String.format(Locale.US, "%d h %02d min", horas, mins);
+        } else {
+            return String.format(Locale.US, "%d min", mins);
+        }
+    }
+
     // ["Lunes","Martes"] -> "Lun, Mar"
     public static String diasAbreviados(List<String> dias) {
         List<String> cortos = new ArrayList<>();
