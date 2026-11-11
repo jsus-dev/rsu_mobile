@@ -38,7 +38,7 @@ import java.util.Set;
 public class ConductorActivity extends AppCompatActivity {
 
     private static final Set<Integer> DESTINOS_PRINCIPALES = new HashSet<>(Arrays.asList(
-            R.id.programacionesFragment, R.id.programacionHoyFragment, R.id.historialFragment, R.id.perfilFragment));
+            R.id.programacionesFragment, R.id.historialFragment, R.id.perfilFragment));
 
     private ActivityConductorBinding binding;
     private NavController navController;

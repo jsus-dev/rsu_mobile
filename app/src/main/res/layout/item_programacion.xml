@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de una programación: bloque de fecha + zona, vehículo, turno y días -->
+<!-- Tarjeta de próxima programación: bloque de fecha verde suave + zona, turno y vehículo -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.Recolecta.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/espacio_m"
     android:clickable="true"
-    android:focusable="true">
+    android:focusable="true"
+    app:cardCornerRadius="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -16,36 +18,31 @@
         android:orientation="horizontal"
         android:padding="@dimen/espacio_m">
 
+        <!-- Bloque de fecha en verde suave -->
         <LinearLayout
-            android:layout_width="@dimen/bloque_fecha"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_bloque_fecha"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/bg_bloque_fecha_suave"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingVertical="@dimen/espacio_s">
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/tvDia"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="@dimen/texto_titulo"
-                android:textStyle="bold" />
+                android:textColor="@color/primary"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="09" />
 
             <TextView
                 android:id="@+id/tvMes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="@dimen/texto_pequeno"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvAnio"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="@dimen/texto_pequeno" />
+                android:textColor="@color/primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="NOV" />
         </LinearLayout>
 
         <LinearLayout
@@ -59,40 +56,34 @@
                 android:id="@+id/tvZona"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:drawableStart="@drawable/ic_ubicacion"
-                android:drawablePadding="@dimen/espacio_xs"
-                android:drawableTint="@color/primary"
-                android:gravity="center_vertical"
                 android:textColor="@color/dark"
-                android:textSize="@dimen/texto_cuerpo"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvVehiculo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espacio_xs"
-                android:textColor="@color/muted"
-                android:textSize="@dimen/texto_secundario" />
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Zona Centro" />
 
             <TextView
                 android:id="@+id/tvTurno"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:textColor="@color/muted"
-                android:textSize="@dimen/texto_secundario" />
+                android:textSize="14sp"
+                tools:text="Tarde · 14:00 – 22:00" />
 
             <TextView
-                android:id="@+id/tvDias"
+                android:id="@+id/tvVehiculo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
                 android:textColor="@color/muted"
-                android:textSize="@dimen/texto_secundario" />
+                android:textSize="14sp"
+                tools:text="Camión 03 · DEF-456" />
         </LinearLayout>
 
         <ImageView
             android:layout_width="@dimen/icono_m"
             android:layout_height="@dimen/icono_m"
+            android:layout_marginStart="@dimen/espacio_s"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_chevron"
             app:tint="@color/muted" />

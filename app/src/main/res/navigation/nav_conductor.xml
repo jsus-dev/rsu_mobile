@@ -10,7 +10,16 @@
         android:id="@+id/programacionesFragment"
         android:name="com.example.rsu_moviles.ui.conductor.ProgramacionesFragment"
         android:label="@string/titulo_mis_programaciones"
-        tools:layout="@layout/fragment_programaciones" />
+        tools:layout="@layout/fragment_programaciones">
+
+        <action
+            android:id="@+id/action_programaciones_a_hoy"
+            app:destination="@id/programacionHoyFragment" />
+
+        <action
+            android:id="@+id/action_programaciones_a_detalle"
+            app:destination="@id/detalleRecorridoFragment" />
+    </fragment>
 
     <!-- 3 y 4. Programación de hoy y validación de asistencia -->
     <fragment

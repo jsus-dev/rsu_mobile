@@ -6,23 +6,29 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.TimeZone;
 
 // Conversión y formato de fechas que vienen de la API (yyyy-MM-dd e ISO 8601)
 public final class FechaUtils {
     private static final Locale ES = new Locale("es", "PE");
+    private static final TimeZone TZ_PERU = TimeZone.getTimeZone("America/Lima");
     private static final String PATRON_ISO = "yyyy-MM-dd'T'HH:mm:ssXXX";
     private static final String PATRON_FECHA = "yyyy-MM-dd";
 
     private FechaUtils() { }
 
     public static String ahoraIso() {
-        return new SimpleDateFormat(PATRON_ISO, Locale.US).format(new Date());
+        SimpleDateFormat sdf = new SimpleDateFormat(PATRON_ISO, Locale.US);
+        sdf.setTimeZone(TZ_PERU);
+        return sdf.format(new Date());
     }
 
     public static Date desdeIso(String iso) {
         if (iso == null) return null;
         try {
-            return new SimpleDateFormat(PATRON_ISO, Locale.US).parse(iso);
+            SimpleDateFormat sdf = new SimpleDateFormat(PATRON_ISO, Locale.US);
+            sdf.setTimeZone(TZ_PERU);
+            return sdf.parse(iso);
         } catch (ParseException e) {
             return null;
         }
@@ -31,7 +37,9 @@ public final class FechaUtils {
     public static Date desdeFecha(String fecha) {
         if (fecha == null) return null;
         try {
-            return new SimpleDateFormat(PATRON_FECHA, Locale.US).parse(fecha);
+            SimpleDateFormat sdf = new SimpleDateFormat(PATRON_FECHA, Locale.US);
+            sdf.setTimeZone(TZ_PERU);
+            return sdf.parse(fecha);
         } catch (ParseException e) {
             return null;
         }
@@ -44,9 +52,11 @@ public final class FechaUtils {
         return capitalizar(new SimpleDateFormat("EEEE, d 'de' MMMM 'de' yyyy", ES).format(d));
     }
 
-    // Fecha de hoy en el formato de la API: "2026-11-07"
+    // Fecha de hoy en el formato de la API (Perú - Chiclayo): "2026-11-10"
     public static String hoy() {
-        return new SimpleDateFormat(PATRON_FECHA, Locale.US).format(new Date());
+        SimpleDateFormat sdf = new SimpleDateFormat(PATRON_FECHA, Locale.US);
+        sdf.setTimeZone(TZ_PERU);
+        return sdf.format(new Date());
     }
 
     // "Lunes"

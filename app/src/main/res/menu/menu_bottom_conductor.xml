@@ -3,12 +3,8 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/programacionesFragment"
-        android:icon="@drawable/ic_lista"
-        android:title="@string/menu_programaciones" />
-    <item
-        android:id="@+id/programacionHoyFragment"
-        android:icon="@drawable/ic_hoy"
-        android:title="@string/menu_hoy" />
+        android:icon="@drawable/ic_home"
+        android:title="@string/menu_inicio" />
     <item
         android:id="@+id/historialFragment"
         android:icon="@drawable/ic_route"

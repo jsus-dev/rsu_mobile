@@ -59,7 +59,8 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- ===== Conductor (Avance 08) ===== -->
-    <string name="menu_programaciones">Programaciones</string>
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_programaciones">Inicio</string>
     <string name="menu_hoy">Hoy</string>
     <string name="menu_historial">Recorridos</string>
     <string name="menu_perfil">Perfil</string>
@@ -83,6 +84,20 @@
 
     <!-- Mis programaciones -->
     <string name="titulo_mis_programaciones">Mis Programaciones</string>
+    <string name="recolecta_upper">RECOLECTA</string>
+    <string name="saludo_conductor">Hola, %1$s</string>
+    <string name="subtitulo_saludo">%1$s · %2$s</string>
+    <string name="tu_programacion_hoy_upper">TU PROGRAMACIÓN DE HOY</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_finalizado">Finalizado</string>
+    <string name="btn_ver_detalle">Ver detalle</string>
+    <string name="btn_continuar_recorrido">Continuar recorrido</string>
+    <string name="btn_ver_recorrido_btn">Ver recorrido</string>
+    <string name="sin_programacion_hoy_titulo">No tienes programación hoy</string>
+    <string name="tu_proxima_programacion">Tu próxima: %1$s · %2$s</string>
+    <string name="sin_proxima_programacion">Sin próximas programaciones</string>
+    <string name="proximas_programaciones_titulo">Próximas programaciones</string>
+    <string name="iniciado_a_las">Iniciado a las %1$s</string>
     <string name="conductor_nombre">Conductor: %1$s</string>
     <string name="conductor_dni">DNI: %1$s</string>
     <string name="seccion_programaciones">Programaciones</string>
