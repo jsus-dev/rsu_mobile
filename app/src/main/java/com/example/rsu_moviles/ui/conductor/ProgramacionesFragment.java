@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.model.Conductor;
@@ -61,9 +61,8 @@ public class ProgramacionesFragment extends Fragment {
             if (p.esHoy()) {
                 NavHostFragment.findNavController(this).navigate(R.id.action_programaciones_a_hoy);
             } else {
-                Toast.makeText(requireContext(),
-                        getString(R.string.programacion_otro_dia, FechaUtils.fechaLarga(p.getFecha())),
-                        Toast.LENGTH_SHORT).show();
+                Aviso.info(requireActivity(),
+                        getString(R.string.programacion_otro_dia, FechaUtils.fechaLarga(p.getFecha())));
             }
         });
         binding.rvProgramaciones.setLayoutManager(new LinearLayoutManager(requireContext()));

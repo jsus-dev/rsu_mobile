@@ -6,7 +6,6 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,6 +13,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.model.Recorrido;
@@ -103,7 +103,7 @@ public class FinalizarRecorridoFragment extends Fragment {
     private void alFinalizar() {
         SessionManager.getInstance(requireContext()).limpiarRecorridoEnCurso();
         RastreoEstado.get().limpiar();
-        Toast.makeText(requireContext(), R.string.recorrido_finalizado, Toast.LENGTH_LONG).show();
+        Aviso.exito(requireActivity(), R.string.recorrido_finalizado);
 
         // Se cierra el flujo del recorrido y se abre el historial
         NavHostFragment.findNavController(this).popBackStack(R.id.programacionHoyFragment, false);

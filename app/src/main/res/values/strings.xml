@@ -218,9 +218,13 @@
     <string name="zona_ayuda">Toca \"Encontrar mi ubicación\" o toca una zona en el mapa.</string>
     <string name="zona_sin_descripcion">Zona de recolección de residuos sólidos.</string>
     <string name="zona_comprende">Comprende: %1$s</string>
-    <string name="zona_fuera">Tu ubicación no está dentro de ninguna zona de recolección. Elige una zona en el mapa.</string>
+    <string name="zona_fuera">Tu ubicación no está dentro de ninguna zona de recolección del sistema. Toca una zona en el mapa si vives en ella.</string>
     <string name="sin_ubicacion">No se pudo obtener tu ubicación. Activa el GPS e inténtalo otra vez.</string>
     <string name="permiso_ubicacion_ciudadano">Para encontrar tu zona necesitamos acceso a tu ubicación.</string>
+    <string name="etiqueta_fuera_zona">Fuera de zona</string>
+    <string name="titulo_fuera_zona">Fuera de las zonas de recolección</string>
+    <string name="btn_sin_zona">No hay zona en tu ubicación</string>
+    <string name="btn_ajustes">Ajustes</string>
     <string name="zona_actualizada">Zona actualizada: %1$s</string>
     <string name="tu_ubicacion">Tu ubicación</string>
 

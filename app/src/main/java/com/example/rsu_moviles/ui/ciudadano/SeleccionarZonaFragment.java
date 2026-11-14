@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -16,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.network.response.CiudadanoResponses;
@@ -46,7 +46,7 @@ public class SeleccionarZonaFragment extends Fragment {
                 if (UbicacionUtils.tienePermiso(requireContext())) {
                     buscarMiUbicacion();
                 } else {
-                    viewModel.avisar(getString(R.string.permiso_ubicacion_ciudadano));
+                    Aviso.permisoDenegado(requireActivity(), R.string.permiso_ubicacion_ciudadano);
                 }
             });
 
@@ -87,25 +87,31 @@ public class SeleccionarZonaFragment extends Fragment {
 
         viewModel.getZonas().observe(getViewLifecycleOwner(), zonas -> dibujarZonas());
         viewModel.getSeleccionada().observe(getViewLifecycleOwner(), zona -> {
-            mostrarSeleccion(zona);
+            mostrarSeleccion();
             dibujarZonas();
             encuadrarSeleccion();
+        });
+        // Fuera de toda zona: la tarjeta lo explica y el mapa muestra las zonas junto con el punto
+        viewModel.getFueraDeZona().observe(getViewLifecycleOwner(), fuera -> {
+            mostrarSeleccion();
+            if (Boolean.TRUE.equals(fuera)) encuadrarSeleccion();
         });
         viewModel.getOcupado().observe(getViewLifecycleOwner(), ocupado -> {
             binding.progreso.setVisibility(ocupado ? View.VISIBLE : View.GONE);
             binding.btnMiUbicacion.setEnabled(!ocupado);
             binding.btnMiUbicacion.setText(ocupado ? R.string.buscando_ubicacion : R.string.btn_encontrar_ubicacion);
-            binding.btnSeleccionar.setEnabled(!ocupado && viewModel.getSeleccionada().getValue() != null);
+            mostrarSeleccion();
         });
         viewModel.getError().observe(getViewLifecycleOwner(), mensaje -> {
-            binding.alerta.getRoot().setVisibility(mensaje != null ? View.VISIBLE : View.GONE);
-            if (mensaje != null) binding.alerta.tvMensaje.setText(mensaje);
+            if (mensaje == null) return;
+            Aviso.error(requireActivity(), mensaje);
+            viewModel.errorMostrado();
         });
         viewModel.getZonaGuardada().observe(getViewLifecycleOwner(), ciudadano -> {
             if (ciudadano == null) return;
             SessionManager.getInstance(requireContext()).guardarCiudadano(ciudadano);
             String nombre = ciudadano.getZona() != null ? ciudadano.getZona().getNombre() : "";
-            Toast.makeText(requireContext(), getString(R.string.zona_actualizada, nombre), Toast.LENGTH_SHORT).show();
+            Aviso.exito(requireActivity(), getString(R.string.zona_actualizada, nombre));
             NavHostFragment.findNavController(this).navigateUp();
         });
 
@@ -151,9 +157,26 @@ public class SeleccionarZonaFragment extends Fragment {
         binding.mapa.invalidate();
     }
 
-    private void mostrarSeleccion(@Nullable CiudadanoResponses.Zona zona) {
-        binding.btnSeleccionar.setEnabled(zona != null);
-        binding.tvEtiquetaZona.setVisibility(zona != null ? View.VISIBLE : View.GONE);
+    // Tres estados: sin elegir, fuera de toda zona (no se puede seleccionar) o zona elegida
+    private void mostrarSeleccion() {
+        CiudadanoResponses.Zona zona = viewModel.getSeleccionada().getValue();
+        boolean fuera = Boolean.TRUE.equals(viewModel.getFueraDeZona().getValue());
+        boolean ocupado = Boolean.TRUE.equals(viewModel.getOcupado().getValue());
+        int color = ContextCompat.getColor(requireContext(), fuera ? R.color.danger : R.color.ruta);
+
+        binding.btnSeleccionar.setEnabled(zona != null && !ocupado);
+        binding.ivIconoZona.setColorFilter(color);
+        binding.tvEtiquetaZona.setTextColor(color);
+        binding.tvEtiquetaZona.setVisibility(zona != null || fuera ? View.VISIBLE : View.GONE);
+
+        if (fuera) {
+            binding.tvEtiquetaZona.setText(R.string.etiqueta_fuera_zona);
+            binding.tvNombreZona.setText(R.string.titulo_fuera_zona);
+            binding.tvDescripcionZona.setText(R.string.zona_fuera);
+            binding.btnSeleccionar.setText(R.string.btn_sin_zona);
+            return;
+        }
+        binding.btnSeleccionar.setText(R.string.btn_seleccionar_zona);
         if (zona == null) {
             binding.tvNombreZona.setText(R.string.titulo_seleccionar_zona);
             binding.tvDescripcionZona.setText(R.string.zona_ayuda);
@@ -172,7 +195,11 @@ public class SeleccionarZonaFragment extends Fragment {
         if (zona != null && zona.getPerimetro().size() >= 3) {
             MapaUtils.encuadrar(binding.mapa, MapaUtils.perimetroAGeoPoints(zona.getPerimetro()));
         } else if (!todasLasZonas.isEmpty()) {
-            MapaUtils.encuadrar(binding.mapa, todasLasZonas);
+            List<GeoPoint> puntos = new ArrayList<>(todasLasZonas);
+            if (Boolean.TRUE.equals(viewModel.getFueraDeZona().getValue()) && yo.getPosition() != null) {
+                puntos.add(yo.getPosition());
+            }
+            MapaUtils.encuadrar(binding.mapa, puntos);
         }
     }
 
@@ -191,8 +218,7 @@ public class SeleccionarZonaFragment extends Fragment {
             GeoPoint punto = new GeoPoint(ubicacion.getLatitude(), ubicacion.getLongitude());
             yo.setPosition(punto);
             if (!binding.mapa.getOverlays().contains(yo)) binding.mapa.getOverlays().add(yo);
-            MapaUtils.seguir(binding.mapa, punto);
-            viewModel.ubicar(ubicacion.getLatitude(), ubicacion.getLongitude(), getString(R.string.zona_fuera));
+            viewModel.ubicar(ubicacion.getLatitude(), ubicacion.getLongitude());
         });
     }
 

@@ -17,7 +17,8 @@ import androidx.core.content.ContextCompat;
 // Ubicación actual del celular, una sola vez (para encontrar la zona del ciudadano o mostrarlo en el mapa)
 public final class UbicacionUtils {
     private static final long ESPERA_MAXIMA_MS = 15_000;
-    private static final long LECTURA_RECIENTE_MS = 2 * 60_000;
+    // Solo se reutiliza una lectura de hace muy poco: el usuario pudo moverse desde la anterior
+    private static final long LECTURA_RECIENTE_MS = 10_000;
 
     public interface AlObtener {
         // null si no se pudo obtener a tiempo (GPS apagado, sin señal)

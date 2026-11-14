@@ -90,6 +90,7 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/ivIconoZona"
                     android:layout_width="@dimen/icono_m"
                     android:layout_height="@dimen/icono_m"
                     android:importantForAccessibility="no"
@@ -116,14 +117,6 @@
                 android:text="@string/zona_ayuda"
                 android:textColor="@color/muted"
                 android:textSize="@dimen/texto_secundario" />
-
-            <include
-                android:id="@+id/alerta"
-                layout="@layout/view_alerta"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espacio_s"
-                android:visibility="gone" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSeleccionar"

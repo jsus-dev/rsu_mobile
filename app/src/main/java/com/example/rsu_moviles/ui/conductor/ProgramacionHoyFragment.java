@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -17,6 +16,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.model.PersonalAsistencia;
@@ -46,7 +46,7 @@ public class ProgramacionHoyFragment extends Fragment {
                 if (RastreoRecorridoService.tienePermisoUbicacion(requireContext()) && programacionPorIniciar != null) {
                     viewModel.iniciar(programacionPorIniciar);
                 } else {
-                    Toast.makeText(requireContext(), R.string.permiso_ubicacion_requerido, Toast.LENGTH_LONG).show();
+                    Aviso.permisoDenegado(requireActivity(), R.string.permiso_ubicacion_requerido);
                 }
             });
 

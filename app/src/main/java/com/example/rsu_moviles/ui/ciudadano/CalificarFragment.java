@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.network.response.CiudadanoResponses;
 import com.example.rsu_moviles.databinding.FragmentCalificarBinding;
@@ -53,7 +53,7 @@ public class CalificarFragment extends Fragment {
         viewModel.getError().observe(getViewLifecycleOwner(), this::mostrarError);
         viewModel.getEnviado().observe(getViewLifecycleOwner(), mensaje -> {
             if (mensaje == null) return;
-            Toast.makeText(requireContext(), R.string.gracias_valoracion, Toast.LENGTH_LONG).show();
+            Aviso.exito(requireActivity(), R.string.gracias_valoracion);
             NavHostFragment.findNavController(this).navigateUp();
         });
 

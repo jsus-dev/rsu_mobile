@@ -12,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.databinding.ActivityAuthBinding;
 import com.example.rsu_moviles.ui.ciudadano.CiudadanoActivity;
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.ui.conductor.ConductorActivity;
 import com.example.rsu_moviles.utils.Constantes;
 
@@ -45,5 +46,8 @@ public class AuthActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // P. ej. "Tu sesión expiró" al volver desde la app del conductor o del ciudadano
+        Aviso.mostrarPendiente(this);
     }
 }

@@ -11,7 +11,6 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,6 +20,7 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.model.Coordenada;
@@ -94,7 +94,7 @@ public class RecorridoEnCursoFragment extends Fragment {
 
         viewModel.getRecorrido().observe(getViewLifecycleOwner(), this::mostrarRecorrido);
         viewModel.getError().observe(getViewLifecycleOwner(), mensaje -> {
-            if (mensaje != null) Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show();
+            if (mensaje != null) Aviso.error(requireActivity(), mensaje);
         });
 
         RastreoEstado estado = RastreoEstado.get();

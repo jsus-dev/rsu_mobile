@@ -6,7 +6,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,6 +13,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.network.response.CiudadanoResponses;
@@ -109,8 +109,9 @@ public class RegistroFragment extends Fragment {
             sesion.guardarSesion(respuesta.getToken(), respuesta.getRol());
             sesion.guardarCiudadano(respuesta.getCiudadano());
 
-            Toast.makeText(requireContext(), R.string.registro_bienvenida, Toast.LENGTH_SHORT).show();
-            startActivity(new Intent(requireContext(), CiudadanoActivity.class));
+            // El aviso de bienvenida se muestra ya dentro de la app del ciudadano
+            startActivity(Aviso.paraLaSiguiente(new Intent(requireContext(), CiudadanoActivity.class),
+                    getString(R.string.registro_bienvenida), Aviso.Tipo.EXITO));
             requireActivity().finish();
         });
     }

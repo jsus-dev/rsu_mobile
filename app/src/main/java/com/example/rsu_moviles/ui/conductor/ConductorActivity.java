@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
+import androidx.annotation.Nullable;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -28,6 +28,7 @@ import com.example.rsu_moviles.databinding.ActivityConductorBinding;
 import com.example.rsu_moviles.service.RastreoEstado;
 import com.example.rsu_moviles.service.RastreoRecorridoService;
 import com.example.rsu_moviles.ui.auth.AuthActivity;
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.Arrays;
@@ -80,12 +81,13 @@ public class ConductorActivity extends AppCompatActivity {
 
         sesion.getSesionExpirada().observe(this, expirada -> {
             if (Boolean.TRUE.equals(expirada)) {
-                Toast.makeText(this, R.string.sesion_expirada, Toast.LENGTH_LONG).show();
                 RastreoRecorridoService.detener(this);
                 RastreoEstado.get().limpiar();
-                irAlLogin();
+                irAlLogin(getString(R.string.sesion_expirada));
             }
         });
+
+        Aviso.mostrarPendiente(this);
 
         // Si la app se cerró con un recorrido en curso, se retoma directamente
         if (savedInstanceState == null && sesion.getRecorridoEnCurso() != 0) {
@@ -147,7 +149,13 @@ public class ConductorActivity extends AppCompatActivity {
     }
 
     private void irAlLogin() {
+        irAlLogin(null);
+    }
+
+    // El aviso (p. ej. "Tu sesión expiró") se muestra ya en la pantalla de inicio de sesión
+    private void irAlLogin(@Nullable String aviso) {
         Intent intent = new Intent(this, AuthActivity.class);
+        if (aviso != null) Aviso.paraLaSiguiente(intent, aviso, Aviso.Tipo.ERROR);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();

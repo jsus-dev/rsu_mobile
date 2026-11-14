@@ -4,12 +4,12 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.example.rsu_moviles.ui.components.Aviso;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.data.model.Conductor;
@@ -46,7 +46,7 @@ public class PerfilFragment extends Fragment {
         binding.tvFuncion.setText(funcion);
 
         binding.btnCambiarPassword.setOnClickListener(v ->
-                Toast.makeText(requireContext(), R.string.aviso_gestion_datos, Toast.LENGTH_LONG).show()
+                Aviso.info(requireActivity(), R.string.aviso_gestion_datos)
         );
 
         binding.btnCerrarSesion.setOnClickListener(v -> {
