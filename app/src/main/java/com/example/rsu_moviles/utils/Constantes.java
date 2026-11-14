@@ -17,4 +17,9 @@ public class Constantes {
 
     // Debe coincidir con la regla min:X del backend
     public static final int PASSWORD_MIN = 8;
+
+    // Avance 09: "Seleccionar zona" devuelve la zona elegida al Registro
+    public static final String RESULTADO_ZONA = "zona_elegida";
+    public static final String ARG_ZONA_ID = "zonaId";
+    public static final String MODO_ZONA_REGISTRO = "registro";
 }

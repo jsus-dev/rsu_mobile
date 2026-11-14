@@ -7,6 +7,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.rsu_moviles.data.model.Conductor;
+import com.example.rsu_moviles.data.network.response.CiudadanoResponses;
 import com.google.gson.Gson;
 
 public class SessionManager {
@@ -14,6 +15,7 @@ public class SessionManager {
     private static final String KEY_TOKEN   = "token";
     private static final String KEY_ROL     = "rol";
     private static final String KEY_CONDUCTOR = "conductor";
+    private static final String KEY_CIUDADANO = "ciudadano";
     private static final String KEY_RECORRIDO_EN_CURSO = "recorrido_en_curso";
 
     private static SessionManager instance;
@@ -54,6 +56,15 @@ public class SessionManager {
     public Conductor getConductor() {
         String json = prefs.getString(KEY_CONDUCTOR, null);
         return json != null ? gson.fromJson(json, Conductor.class) : null;
+    }
+
+    public void guardarCiudadano(CiudadanoResponses.Ciudadano ciudadano) {
+        prefs.edit().putString(KEY_CIUDADANO, gson.toJson(ciudadano)).apply();
+    }
+
+    public CiudadanoResponses.Ciudadano getCiudadano() {
+        String json = prefs.getString(KEY_CIUDADANO, null);
+        return json != null ? gson.fromJson(json, CiudadanoResponses.Ciudadano.class) : null;
     }
 
     // Recorrido que se está rastreando, para retomarlo si la app se cerró

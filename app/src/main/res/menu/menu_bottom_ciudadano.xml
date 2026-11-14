@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los id coinciden con los destinos de nav_ciudadano para que NavigationUI los enlace -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/programacionesCiudadanoFragment"
+        android:icon="@drawable/ic_home"
+        android:title="@string/menu_inicio" />
+    <item
+        android:id="@+id/historialCiudadanoFragment"
+        android:icon="@drawable/ic_historial"
+        android:title="@string/titulo_historial" />
+    <item
+        android:id="@+id/perfilCiudadanoFragment"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/menu_perfil" />
+</menu>

@@ -12,11 +12,10 @@ import androidx.navigation.Navigation;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
-
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.databinding.FragmentLoginBinding;
+import com.example.rsu_moviles.ui.ciudadano.CiudadanoActivity;
 import com.example.rsu_moviles.ui.conductor.ConductorActivity;
 import com.example.rsu_moviles.utils.Constantes;
 
@@ -123,11 +122,11 @@ public class LoginFragment extends Fragment {
                 return;
             }
 
-            Toast.makeText(requireContext(),
-                    getString(R.string.login_exito_mock, respuesta.getRol()),
-                    Toast.LENGTH_SHORT).show();
-
-            // Más adelante: abrir CiudadanoActivity
+            if (Constantes.ROL_CIUDADANO.equals(respuesta.getRol()) && respuesta.getCiudadano() != null) {
+                sesion.guardarCiudadano(respuesta.getCiudadano());
+                startActivity(new Intent(requireContext(), CiudadanoActivity.class));
+                requireActivity().finish();
+            }
         });
     }
 

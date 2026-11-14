@@ -192,4 +192,99 @@
         <item quantity="one">%d punto GPS</item>
         <item quantity="other">%d puntos GPS</item>
     </plurals>
+
+    <!-- ===== Avance 09: app del ciudadano ===== -->
+    <string name="registro_titulo_ciudadano">RSU Ciudadano</string>
+    <string name="registro_eslogan">Juntos por una ciudad más limpia</string>
+    <string name="label_nombres">Nombres</string>
+    <string name="label_apellidos">Apellidos</string>
+    <string name="label_correo">Correo electrónico</string>
+    <string name="hint_dni">Ingrese su DNI</string>
+    <string name="hint_nombres">Ingrese sus nombres</string>
+    <string name="hint_apellidos">Ingrese sus apellidos</string>
+    <string name="hint_correo">Ingrese su correo</string>
+    <string name="hint_contrasena">Ingrese su contraseña</string>
+    <string name="hint_zona">Seleccione su zona</string>
+    <string name="btn_registrarse">Registrarse</string>
+    <string name="btn_ubicar_zona">Encontrar mi zona con mi ubicación</string>
+    <string name="registro_bienvenida">¡Bienvenido! Tu cuenta fue creada</string>
+    <string name="cargando_zonas">Cargando zonas…</string>
+
+    <string name="titulo_seleccionar_zona">Seleccionar Zona</string>
+    <string name="btn_encontrar_ubicacion">Encontrar mi ubicación</string>
+    <string name="buscando_ubicacion">Buscando tu ubicación…</string>
+    <string name="btn_seleccionar_zona">Seleccionar esta zona</string>
+    <string name="zona_ayuda">Toca \"Encontrar mi ubicación\" o toca una zona en el mapa.</string>
+    <string name="zona_sin_descripcion">Zona de recolección de residuos sólidos.</string>
+    <string name="zona_comprende">Comprende: %1$s</string>
+    <string name="zona_fuera">Tu ubicación no está dentro de ninguna zona de recolección. Elige una zona en el mapa.</string>
+    <string name="sin_ubicacion">No se pudo obtener tu ubicación. Activa el GPS e inténtalo otra vez.</string>
+    <string name="permiso_ubicacion_ciudadano">Para encontrar tu zona necesitamos acceso a tu ubicación.</string>
+    <string name="zona_actualizada">Zona actualizada: %1$s</string>
+    <string name="tu_ubicacion">Tu ubicación</string>
+
+    <string name="titulo_mis_programaciones_ciudadano">Mis Programaciones</string>
+    <string name="tu_zona">Tu zona: %1$s</string>
+    <string name="sin_zona">Aún no eliges tu zona</string>
+    <string name="cd_mes_anterior">Mes anterior</string>
+    <string name="cd_mes_siguiente">Mes siguiente</string>
+    <string name="sin_programaciones_mes">No hay recolección programada en tu zona este mes.</string>
+    <string name="en_vivo_titulo">El camión está recorriendo tu zona</string>
+    <string name="en_vivo_subtitulo">%1$s · inició a las %2$s</string>
+    <string name="btn_ver_en_vivo">Ver en vivo</string>
+    <string name="estado_programado">Programado</string>
+    <string name="estado_no_realizado">No realizado</string>
+    <string name="turno_corto">Turno: %1$s</string>
+    <string name="turno_con_rango">Turno: %1$s (%2$s - %3$s)</string>
+
+    <string name="titulo_detalle_programacion">Detalle de Programación</string>
+    <string name="titulo_detalle_recorrido_ciudadano">Detalle del Recorrido</string>
+    <string name="label_conductor">Conductor</string>
+    <string name="label_horario_real">Horario realizado</string>
+    <string name="mapa_de_la_zona">Mapa de la zona</string>
+    <string name="recorrido_realizado">Recorrido realizado</string>
+    <string name="btn_ver_recorrido_mapa">Ver recorrido en mapa</string>
+    <string name="btn_seguir_en_vivo">Ver recorrido en tiempo real</string>
+    <string name="btn_calificar_servicio">Calificar servicio</string>
+    <string name="recorrido_aun_no_inicia">El recorrido aún no inicia</string>
+    <string name="label_calificacion">Calificación</string>
+    <string name="calificacion_promedio">%1$s / 5</string>
+    <string name="calificacion_total">%1$d calificaciones de vecinos</string>
+    <string name="calificacion_una">1 calificación de vecino</string>
+    <string name="sin_calificaciones">Aún no hay calificaciones</string>
+    <string name="tu_calificacion">Tu calificación: %1$d / 5</string>
+    <string name="label_comentario">Comentario: %1$s</string>
+
+    <string name="titulo_seguimiento">Seguimiento del Recorrido</string>
+    <string name="esperando_camion">Esperando la ubicación del camión…</string>
+    <string name="leyenda_tu_ubicacion">Tu ubicación</string>
+    <string name="leyenda_camion">Camión recolector</string>
+    <string name="leyenda_recorrido">Recorrido</string>
+    <string name="recorrido_tiempo_real">Recorrido en tiempo real</string>
+    <string name="actualizado_hace">Actualizado hace %1$d s</string>
+    <string name="seguimiento_terminado">El recorrido terminó</string>
+    <string name="seguimiento_pendiente">El recorrido aún no inicia. Te avisaremos aquí cuando el camión salga.</string>
+
+    <string name="titulo_calificar">Calificar Servicio</string>
+    <string name="recorrido_finalizado_titulo">¡Recorrido finalizado!</string>
+    <string name="gracias_colaboracion">Gracias por tu colaboración</string>
+    <string name="fecha_valor">Fecha: %1$s</string>
+    <string name="turno_valor">Turno: %1$s</string>
+    <string name="vehiculo_valor">Vehículo: %1$s</string>
+    <string name="pregunta_calificacion">¿Cómo calificas el servicio de hoy?</string>
+    <string name="hint_comentario">Escribe tu comentario (opcional)…</string>
+    <string name="btn_enviar_valoracion">Enviar Valoración</string>
+    <string name="enviando">Enviando…</string>
+    <string name="elige_estrellas">Selecciona de 1 a 5 estrellas</string>
+    <string name="gracias_valoracion">¡Gracias por tu valoración!</string>
+
+    <string name="titulo_historial_ciudadano">Historial de Recorridos</string>
+    <string name="sin_recorridos_zona">Todavía no hay recorridos finalizados en tu zona.</string>
+    <string name="zona_valor">Zona: %1$s</string>
+    <string name="calificacion_corta">%1$s (%2$d)</string>
+    <string name="historial_resumen">%1$d recorridos finalizados en tu zona</string>
+
+    <string name="subtitulo_ciudadano">Ciudadano · %1$s</string>
+    <string name="label_mi_zona">Mi zona</string>
+    <string name="aviso_ciudadano">Tus programaciones, el seguimiento del camión y el historial corresponden a la zona que elegiste.</string>
 </resources>

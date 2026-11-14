@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avance 09 · 5. Seguimiento del recorrido en tiempo real -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_bg"
+    android:orientation="vertical">
+
+    <!-- Estado, tiempo transcurrido, zona y vehículo -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_m">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvEstado"
+                style="@style/Widget.Recolecta.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="En curso" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvTiempo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/espacio_xs"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/dark"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_reloj"
+                app:drawableTint="@color/dark"
+                tools:text="06:25:17" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvZona"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:drawablePadding="@dimen/espacio_s"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_secundario"
+            app:drawableStartCompat="@drawable/ic_ubicacion"
+            app:drawableTint="@color/primary"
+            tools:text="Zona: Zona Norte" />
+
+        <TextView
+            android:id="@+id/tvVehiculo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:drawablePadding="@dimen/espacio_s"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_secundario"
+            app:drawableStartCompat="@drawable/ic_camion"
+            app:drawableTint="@color/primary"
+            tools:text="Vehículo: Camión 01 (ABC-123)" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapa"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvAviso"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_margin="@dimen/espacio_m"
+            android:background="@drawable/bg_etiqueta_mapa"
+            android:elevation="4dp"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/espacio_m"
+            android:paddingVertical="@dimen/espacio_xs"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_pequeno"
+            android:visibility="gone"
+            tools:text="@string/esperando_camion"
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/btnCentrar"
+            android:layout_width="@dimen/boton_mapa"
+            android:layout_height="@dimen/boton_mapa"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/espacio_m"
+            android:background="@drawable/bg_boton_mapa"
+            android:contentDescription="@string/cd_centrar_mapa"
+            android:elevation="4dp"
+            android:src="@drawable/ic_mi_ubicacion"
+            app:tint="@color/dark" />
+    </FrameLayout>
+
+    <!-- Leyenda -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/espacio_m"
+        android:paddingTop="@dimen/espacio_s">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/espacio_s"
+            android:gravity="center_vertical"
+            android:text="@string/leyenda_tu_ubicacion"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_pequeno"
+            app:drawableStartCompat="@drawable/ic_punto_actual" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:drawablePadding="@dimen/espacio_s"
+            android:gravity="center_vertical"
+            android:text="@string/leyenda_camion"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_pequeno"
+            app:drawableStartCompat="@drawable/ic_camion"
+            app:drawableTint="@color/ruta" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="20dp"
+                android:layout_height="4dp"
+                android:background="@color/ruta" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/espacio_s"
+                android:text="@string/leyenda_recorrido"
+                android:textColor="@color/dark"
+                android:textSize="@dimen/texto_pequeno" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvActualizado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:background="@color/primary_soft"
+            android:drawablePadding="@dimen/espacio_s"
+            android:gravity="center"
+            android:paddingVertical="@dimen/espacio_s"
+            android:text="@string/recorrido_tiempo_real"
+            android:textColor="@color/primary"
+            android:textSize="@dimen/texto_secundario"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

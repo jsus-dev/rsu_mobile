@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avance 09 · 6. Calificar el servicio -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="@dimen/margen_pantalla">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_check_circulo"
+            app:tint="@color/primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:text="@string/recorrido_finalizado_titulo"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_titulo"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:text="@string/gracias_colaboracion"
+            android:textColor="@color/muted"
+            android:textSize="@dimen/texto_cuerpo" />
+
+        <!-- Datos del servicio -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Recolecta.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_l"
+            app:cardBackgroundColor="@color/primary_soft"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/espacio_m">
+
+                <TextView
+                    android:id="@+id/tvFecha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/espacio_s"
+                    android:textColor="@color/dark"
+                    android:textSize="@dimen/texto_secundario"
+                    app:drawableStartCompat="@drawable/ic_calendario"
+                    app:drawableTint="@color/primary"
+                    tools:text="Fecha: 30/10/2026" />
+
+                <TextView
+                    android:id="@+id/tvTurno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_s"
+                    android:drawablePadding="@dimen/espacio_s"
+                    android:textColor="@color/dark"
+                    android:textSize="@dimen/texto_secundario"
+                    app:drawableStartCompat="@drawable/ic_reloj"
+                    app:drawableTint="@color/primary"
+                    tools:text="Turno: Mañana (06:00 - 14:00)" />
+
+                <TextView
+                    android:id="@+id/tvVehiculo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_s"
+                    android:drawablePadding="@dimen/espacio_s"
+                    android:textColor="@color/dark"
+                    android:textSize="@dimen/texto_secundario"
+                    app:drawableStartCompat="@drawable/ic_camion"
+                    app:drawableTint="@color/primary"
+                    tools:text="Vehículo: Camión 01 (ABC-123)" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_l"
+            android:text="@string/pregunta_calificacion"
+            android:textColor="@color/dark"
+            android:textSize="@dimen/texto_cuerpo"
+            android:textStyle="bold" />
+
+        <RatingBar
+            android:id="@+id/ratingEstrellas"
+            style="@style/Widget.AppCompat.RatingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:numStars="5"
+            android:progressBackgroundTint="@color/border"
+            android:progressTint="@color/warning"
+            android:rating="0"
+            android:secondaryProgressTint="@color/warning"
+            android:stepSize="1" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Recolecta.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            app:counterEnabled="true"
+            app:counterMaxLength="500"
+            app:hintEnabled="false">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etComentario"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/observacion_alto"
+                android:gravity="top|start"
+                android:hint="@string/hint_comentario"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLength="500" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <include
+            android:id="@+id/alerta"
+            layout="@layout/view_alerta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEnviar"
+            style="@style/Widget.Recolecta.Button.Primario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_l"
+            android:text="@string/btn_enviar_valoracion" />
+    </LinearLayout>
+</ScrollView>

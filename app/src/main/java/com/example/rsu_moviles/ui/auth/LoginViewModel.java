@@ -56,9 +56,9 @@ public class LoginViewModel extends ViewModel {
 
         LoginRequest request = new LoginRequest(email, password);
         if (esTrabajador) {
-            repository.loginTrabajador(request, alTerminar);   // API real
+            repository.loginTrabajador(request, alTerminar);
         } else {
-            repository.login(request, alTerminar);             // mock
+            repository.login(request, alTerminar);
         }
     }
 }

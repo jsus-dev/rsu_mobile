@@ -1,34 +1,24 @@
 package com.example.rsu_moviles.data.network.response;
 
 import com.example.rsu_moviles.data.model.Conductor;
-import com.example.rsu_moviles.data.model.Usuario;
-import com.google.gson.annotations.SerializedName;
 
+// Resultado común de iniciar sesión: token, rol y los datos del conductor o del ciudadano
 public class LoginResponse {
-    @SerializedName("token")
-    private String token;
-
-    @SerializedName("rol")
-    private String rol;
-
-    // Ciudadano (mock)
-    @SerializedName("usuario")
-    private Usuario usuario;
-
-    // Trabajador municipal (API real)
-    @SerializedName("conductor")
+    private final String token;
+    private final String rol;
     private Conductor conductor;
-
-    public LoginResponse(String token, String rol, Usuario usuario) {
-        this.token = token;
-        this.rol = rol;
-        this.usuario = usuario;
-    }
+    private CiudadanoResponses.Ciudadano ciudadano;
 
     public LoginResponse(String token, String rol, Conductor conductor) {
         this.token = token;
         this.rol = rol;
         this.conductor = conductor;
+    }
+
+    public LoginResponse(String token, String rol, CiudadanoResponses.Ciudadano ciudadano) {
+        this.token = token;
+        this.rol = rol;
+        this.ciudadano = ciudadano;
     }
 
     public String getToken() {
@@ -37,10 +27,10 @@ public class LoginResponse {
     public String getRol() {
         return rol;
     }
-    public Usuario getUsuario() {
-        return usuario;
-    }
     public Conductor getConductor() {
         return conductor;
+    }
+    public CiudadanoResponses.Ciudadano getCiudadano() {
+        return ciudadano;
     }
 }

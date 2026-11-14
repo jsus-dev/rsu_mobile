@@ -3,10 +3,12 @@ package com.example.rsu_moviles.utils;
 import android.content.Context;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 
 import com.example.rsu_moviles.BuildConfig;
 import com.example.rsu_moviles.R;
 import com.example.rsu_moviles.data.model.Coordenada;
+import com.example.rsu_moviles.data.network.response.CiudadanoResponses;
 
 import org.osmdroid.config.Configuration;
 import org.osmdroid.config.IConfigurationProvider;
@@ -15,6 +17,7 @@ import org.osmdroid.util.BoundingBox;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
+import org.osmdroid.views.overlay.Polygon;
 import org.osmdroid.views.overlay.Polyline;
 
 import java.io.File;
@@ -56,6 +59,36 @@ public final class MapaUtils {
             puntos.add(new GeoPoint(c.getLatitud(), c.getLongitud()));
         }
         return puntos;
+    }
+
+    // Perímetro de una zona (lista de puntos de la API) a puntos del mapa
+    public static List<GeoPoint> perimetroAGeoPoints(List<CiudadanoResponses.Punto> perimetro) {
+        List<GeoPoint> puntos = new ArrayList<>();
+        for (CiudadanoResponses.Punto p : perimetro) {
+            puntos.add(new GeoPoint(p.getLatitud(), p.getLongitud()));
+        }
+        return puntos;
+    }
+
+    // Puntos GPS del camión (seguimiento del ciudadano) a puntos del mapa
+    public static List<GeoPoint> gpsAGeoPoints(List<CiudadanoResponses.PuntoGps> coordenadas) {
+        List<GeoPoint> puntos = new ArrayList<>();
+        for (CiudadanoResponses.PuntoGps c : coordenadas) {
+            puntos.add(new GeoPoint(c.getLatitud(), c.getLongitud()));
+        }
+        return puntos;
+    }
+
+    // Zona de recolección: relleno azul translúcido con borde azul (resaltada si es la elegida)
+    public static Polygon crearZona(Context context, List<GeoPoint> perimetro, boolean resaltada) {
+        Polygon zona = new Polygon();
+        zona.setPoints(perimetro);
+        int azul = ContextCompat.getColor(context, R.color.ruta);
+        zona.getFillPaint().setColor(ColorUtils.setAlphaComponent(azul, resaltada ? 70 : 30));
+        zona.getOutlinePaint().setColor(resaltada ? azul : ColorUtils.setAlphaComponent(azul, 140));
+        zona.getOutlinePaint().setStrokeWidth(resaltada ? 6f : 3f);
+        zona.getOutlinePaint().setAntiAlias(true);
+        return zona;
     }
 
     public static Polyline crearLinea(Context context) {

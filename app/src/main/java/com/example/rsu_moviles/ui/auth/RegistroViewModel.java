@@ -6,47 +6,42 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.rsu_moviles.data.model.Distrito;
-import com.example.rsu_moviles.data.model.Usuario;
-import com.example.rsu_moviles.data.network.request.RegistroRequest;
+import com.example.rsu_moviles.data.network.request.CiudadanoRequests;
+import com.example.rsu_moviles.data.network.response.CiudadanoResponses;
+import com.example.rsu_moviles.data.network.response.LoginResponse;
 import com.example.rsu_moviles.data.repository.AuthRepository;
-import com.example.rsu_moviles.data.repository.DistritoRepository;
+import com.example.rsu_moviles.data.repository.CiudadanoRepository;
 import com.example.rsu_moviles.data.repository.RepositoryCallback;
 import com.example.rsu_moviles.utils.Constantes;
 
 import java.util.List;
 
+// Avance 09 · 1. Registro del ciudadano: DNI, nombres, apellidos, correo, contraseña y zona
 public class RegistroViewModel extends ViewModel {
     private final AuthRepository authRepository = new AuthRepository();
-    private final DistritoRepository distritoRepository = new DistritoRepository();
+    private final CiudadanoRepository ciudadanoRepository = new CiudadanoRepository();
 
     private final MutableLiveData<Boolean> cargando = new MutableLiveData<>(false);
     private final MutableLiveData<String> error = new MutableLiveData<>();
-    private final MutableLiveData<List<Distrito>> distritos = new MutableLiveData<>();
-    private final MutableLiveData<String> registroExitoso = new MutableLiveData<>(); // email registrado
-
-    // Sobrevive a la rotación porque vive en el ViewModel
-    private Distrito distritoSeleccionado;
+    private final MutableLiveData<List<CiudadanoResponses.Zona>> zonas = new MutableLiveData<>();
+    private final MutableLiveData<CiudadanoResponses.Zona> zonaSeleccionada = new MutableLiveData<>();
+    private final MutableLiveData<LoginResponse> registroExitoso = new MutableLiveData<>();
 
     public LiveData<Boolean> getCargando() { return cargando; }
     public LiveData<String> getError() { return error; }
-    public LiveData<List<Distrito>> getDistritos() { return distritos; }
-    public LiveData<String> getRegistroExitoso() { return registroExitoso; }
-    public Distrito getDistritoSeleccionado() { return distritoSeleccionado; }
+    public LiveData<List<CiudadanoResponses.Zona>> getZonas() { return zonas; }
+    public LiveData<CiudadanoResponses.Zona> getZonaSeleccionada() { return zonaSeleccionada; }
+    public LiveData<LoginResponse> getRegistroExitoso() { return registroExitoso; }
 
     public RegistroViewModel() {
-        cargarDistritos();
+        cargarZonas();
     }
 
-    private void cargarDistritos() {
-        distritoRepository.obtenerDistritos(new RepositoryCallback<List<Distrito>>() {
+    public void cargarZonas() {
+        ciudadanoRepository.zonas(new RepositoryCallback<CiudadanoResponses.Zonas>() {
             @Override
-            public void onSuccess(List<Distrito> data) {
-                // Primero el seleccionado por defecto, luego avisar a la vista
-                if (distritoSeleccionado == null && !data.isEmpty()) {
-                    distritoSeleccionado = data.get(0);
-                }
-                distritos.setValue(data);
+            public void onSuccess(CiudadanoResponses.Zonas data) {
+                zonas.setValue(data.getZonas());
             }
 
             @Override
@@ -56,21 +51,38 @@ public class RegistroViewModel extends ViewModel {
         });
     }
 
-    public void seleccionarDistrito(Distrito distrito) {
-        distritoSeleccionado = distrito;
+    public void seleccionarZona(CiudadanoResponses.Zona zona) {
+        zonaSeleccionada.setValue(zona);
     }
 
-    public void registrar(String nombre, String email, String password,
-                          String confirmarPassword, String direccion, boolean aceptaTerminos) {
+    // La zona que devolvió "Seleccionar zona" (por id, buscándola en la lista ya cargada)
+    public void seleccionarZonaPorId(int zonaId) {
+        List<CiudadanoResponses.Zona> lista = zonas.getValue();
+        if (lista == null) return;
+        for (CiudadanoResponses.Zona z : lista) {
+            if (z.getId() == zonaId) {
+                zonaSeleccionada.setValue(z);
+                return;
+            }
+        }
+    }
+
+    public void registrar(String dni, String nombres, String apellidos, String email,
+                          String password, String confirmarPassword) {
         error.setValue(null);
 
-        // 36b: se muestra un solo error a la vez, en este orden
-        if (nombre.isEmpty() || email.isEmpty() || password.isEmpty() || confirmarPassword.isEmpty()) {
-            error.setValue("Completa los campos obligatorios");
+        // Se muestra un solo error a la vez, en el orden del formulario
+        if (dni.isEmpty() || nombres.isEmpty() || apellidos.isEmpty() || email.isEmpty()
+                || password.isEmpty() || confirmarPassword.isEmpty()) {
+            error.setValue("Completa todos los campos");
+            return;
+        }
+        if (!dni.matches("\\d{8}")) {
+            error.setValue("El DNI debe tener 8 dígitos");
             return;
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            error.setValue("Ingresa un email válido");
+            error.setValue("Ingresa un correo válido");
             return;
         }
         if (password.length() < Constantes.PASSWORD_MIN) {
@@ -81,27 +93,20 @@ public class RegistroViewModel extends ViewModel {
             error.setValue("Las contraseñas no coinciden");
             return;
         }
-        if (distritoSeleccionado == null) {
-            error.setValue("Selecciona tu distrito");
-            return;
-        }
-        if (!aceptaTerminos) {
-            error.setValue("Debes aceptar los Términos y Condiciones");
+        CiudadanoResponses.Zona zona = zonaSeleccionada.getValue();
+        if (zona == null) {
+            error.setValue("Selecciona tu zona");
             return;
         }
 
         cargando.setValue(true);
+        CiudadanoRequests.Registro request = new CiudadanoRequests.Registro(dni, nombres, apellidos, email, password, zona.getId());
 
-        RegistroRequest request = new RegistroRequest(
-                nombre, email, password, confirmarPassword,
-                direccion.isEmpty() ? null : direccion,   // opcional: null si está vacío
-                distritoSeleccionado.getId());
-
-        authRepository.registrar(request, new RepositoryCallback<Usuario>() {
+        authRepository.registrar(request, new RepositoryCallback<LoginResponse>() {
             @Override
-            public void onSuccess(Usuario data) {
+            public void onSuccess(LoginResponse data) {
                 cargando.setValue(false);
-                registroExitoso.setValue(data.getEmail());
+                registroExitoso.setValue(data);
             }
 
             @Override

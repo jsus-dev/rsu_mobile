@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.rsu_moviles.data.local.SessionManager;
 import com.example.rsu_moviles.databinding.ActivityAuthBinding;
+import com.example.rsu_moviles.ui.ciudadano.CiudadanoActivity;
 import com.example.rsu_moviles.ui.conductor.ConductorActivity;
 import com.example.rsu_moviles.utils.Constantes;
 
@@ -22,10 +23,15 @@ public class AuthActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Conductor con sesión guardada: entra directo a su pantalla
+        // Con sesión guardada: el conductor o el ciudadano entra directo a su pantalla
         SessionManager sesion = SessionManager.getInstance(this);
         if (sesion.haySesion() && Constantes.ROL_CONDUCTOR.equals(sesion.getRol())) {
             startActivity(new Intent(this, ConductorActivity.class));
+            finish();
+            return;
+        }
+        if (sesion.haySesion() && Constantes.ROL_CIUDADANO.equals(sesion.getRol()) && sesion.getCiudadano() != null) {
+            startActivity(new Intent(this, CiudadanoActivity.class));
             finish();
             return;
         }

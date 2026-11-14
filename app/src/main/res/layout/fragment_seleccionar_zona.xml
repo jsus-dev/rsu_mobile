@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avance 09 · 2. Encontrar la zona según la ubicación -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_bg"
+    android:orientation="vertical">
+
+    <!-- Solo en el registro (la app del ciudadano ya tiene su barra superior) -->
+    <include
+        android:id="@+id/toolbarZona"
+        layout="@layout/view_toolbar_auth"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnMiUbicacion"
+        style="@style/Widget.Recolecta.Button.Secundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/espacio_m"
+        android:text="@string/btn_encontrar_ubicacion"
+        app:icon="@drawable/ic_ubicacion" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapa"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvEtiquetaZona"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:background="@drawable/bg_etiqueta_mapa"
+            android:elevation="4dp"
+            android:paddingHorizontal="@dimen/espacio_m"
+            android:paddingVertical="@dimen/espacio_xs"
+            android:textColor="@color/ruta"
+            android:textSize="@dimen/texto_secundario"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="Zona Norte"
+            tools:visibility="visible" />
+
+        <ProgressBar
+            android:id="@+id/progreso"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnCentrar"
+            android:layout_width="@dimen/boton_mapa"
+            android:layout_height="@dimen/boton_mapa"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/espacio_m"
+            android:background="@drawable/bg_boton_mapa"
+            android:contentDescription="@string/cd_centrar_mapa"
+            android:elevation="4dp"
+            android:src="@drawable/ic_mi_ubicacion"
+            app:tint="@color/dark" />
+    </FrameLayout>
+
+    <!-- Zona encontrada o elegida -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Recolecta.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espacio_m">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/icono_m"
+                    android:layout_height="@dimen/icono_m"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_ubicacion"
+                    app:tint="@color/ruta" />
+
+                <TextView
+                    android:id="@+id/tvNombreZona"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espacio_s"
+                    android:layout_weight="1"
+                    android:text="@string/titulo_seleccionar_zona"
+                    android:textColor="@color/dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvDescripcionZona"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:text="@string/zona_ayuda"
+                android:textColor="@color/muted"
+                android:textSize="@dimen/texto_secundario" />
+
+            <include
+                android:id="@+id/alerta"
+                layout="@layout/view_alerta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeleccionar"
+                style="@style/Widget.Recolecta.Button.Primario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:enabled="false"
+                android:text="@string/btn_seleccionar_zona" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

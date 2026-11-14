@@ -43,6 +43,13 @@
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Avance 09: app del ciudadano -->
+        <activity
+            android:name=".ui.ciudadano.CiudadanoActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
         <service
             android:name=".service.RastreoRecorridoService"
             android:exported="false"

@@ -67,6 +67,24 @@
             app:destination="@id/loginFragment"
             app:popUpTo="@id/bienvenidaFragment"
             app:popUpToInclusive="false" />
+
+        <!-- Avance 09: encontrar la zona con la ubicación del celular -->
+        <action
+            android:id="@+id/action_registro_a_seleccionarZona"
+            app:destination="@id/seleccionarZonaRegistroFragment" />
+    </fragment>
+
+    <!-- Avance 09: seleccionar zona en el mapa (devuelve la zona elegida al Registro) -->
+    <fragment
+        android:id="@+id/seleccionarZonaRegistroFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.SeleccionarZonaFragment"
+        android:label="Seleccionar zona"
+        tools:layout="@layout/fragment_seleccionar_zona">
+
+        <argument
+            android:name="modo"
+            android:defaultValue="registro"
+            app:argType="string" />
     </fragment>
 
 </navigation>

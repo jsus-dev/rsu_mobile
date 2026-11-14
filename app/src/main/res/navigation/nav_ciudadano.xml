@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avance 09: app del ciudadano -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_ciudadano"
+    app:startDestination="@id/programacionesCiudadanoFragment">
+
+    <!-- 3. Programaciones de mi zona -->
+    <fragment
+        android:id="@+id/programacionesCiudadanoFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.ProgramacionesCiudadanoFragment"
+        android:label="@string/titulo_mis_programaciones_ciudadano"
+        tools:layout="@layout/fragment_programaciones_ciudadano">
+
+        <action
+            android:id="@+id/action_programaciones_a_detalleDia"
+            app:destination="@id/detalleDiaFragment" />
+        <action
+            android:id="@+id/action_programaciones_a_seguimiento"
+            app:destination="@id/seguimientoFragment" />
+    </fragment>
+
+    <!-- 4 y 8. Detalle de la programación / del recorrido -->
+    <fragment
+        android:id="@+id/detalleDiaFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.DetalleDiaFragment"
+        android:label="@string/titulo_detalle_programacion"
+        tools:layout="@layout/fragment_detalle_dia">
+
+        <argument
+            android:name="recorridoId"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_detalleDia_a_seguimiento"
+            app:destination="@id/seguimientoFragment" />
+        <action
+            android:id="@+id/action_detalleDia_a_calificar"
+            app:destination="@id/calificarFragment" />
+    </fragment>
+
+    <!-- 5. Seguimiento del recorrido en tiempo real -->
+    <fragment
+        android:id="@+id/seguimientoFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.SeguimientoFragment"
+        android:label="@string/titulo_seguimiento"
+        tools:layout="@layout/fragment_seguimiento">
+
+        <argument
+            android:name="recorridoId"
+            app:argType="integer" />
+
+        <!-- Al terminar el recorrido pasa a calificarlo; el seguimiento sale de la pila -->
+        <action
+            android:id="@+id/action_seguimiento_a_calificar"
+            app:destination="@id/calificarFragment"
+            app:popUpTo="@id/seguimientoFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- 6. Calificar el servicio -->
+    <fragment
+        android:id="@+id/calificarFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.CalificarFragment"
+        android:label="@string/titulo_calificar"
+        tools:layout="@layout/fragment_calificar">
+
+        <argument
+            android:name="recorridoId"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- 7. Historial de recorridos de mi zona -->
+    <fragment
+        android:id="@+id/historialCiudadanoFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.HistorialCiudadanoFragment"
+        android:label="@string/titulo_historial_ciudadano"
+        tools:layout="@layout/fragment_historial">
+
+        <action
+            android:id="@+id/action_historialCiudadano_a_detalleDia"
+            app:destination="@id/detalleDiaFragment" />
+    </fragment>
+
+    <!-- Perfil del ciudadano -->
+    <fragment
+        android:id="@+id/perfilCiudadanoFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.PerfilCiudadanoFragment"
+        android:label="@string/titulo_perfil"
+        tools:layout="@layout/fragment_perfil_ciudadano">
+
+        <action
+            android:id="@+id/action_perfil_a_seleccionarZona"
+            app:destination="@id/seleccionarZonaCiudadanoFragment" />
+    </fragment>
+
+    <!-- 2. Encontrar mi zona según mi ubicación (cambiar la zona desde el perfil) -->
+    <fragment
+        android:id="@+id/seleccionarZonaCiudadanoFragment"
+        android:name="com.example.rsu_moviles.ui.ciudadano.SeleccionarZonaFragment"
+        android:label="@string/titulo_seleccionar_zona"
+        tools:layout="@layout/fragment_seleccionar_zona">
+
+        <argument
+            android:name="modo"
+            android:defaultValue="cambiar"
+            app:argType="string" />
+    </fragment>
+</navigation>

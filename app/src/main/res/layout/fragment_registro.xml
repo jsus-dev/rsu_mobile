@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Avance 09 · 1. Registro de ciudadano -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -22,11 +23,19 @@
             android:paddingHorizontal="@dimen/margen_pantalla"
             android:paddingVertical="@dimen/espacio_l">
 
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center_horizontal"
+                android:importantForAccessibility="no"
+                android:src="@mipmap/logo_recolecta_v2" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
                 android:gravity="center"
-                android:text="@string/registro_titulo"
+                android:text="@string/registro_titulo_ciudadano"
                 android:textColor="@color/dark"
                 android:textSize="@dimen/texto_titulo"
                 android:textStyle="bold" />
@@ -36,40 +45,92 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_xs"
                 android:gravity="center"
-                android:text="@string/registro_subtitulo"
+                android:text="@string/registro_eslogan"
                 android:textColor="@color/muted"
                 android:textSize="@dimen/texto_secundario" />
 
-            <!-- Nombre completo -->
+            <!-- DNI -->
             <TextView
                 style="@style/Widget.Recolecta.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espacio_xl"
-                android:text="@string/label_nombre" />
+                android:layout_marginTop="@dimen/espacio_l"
+                android:text="@string/label_dni" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Recolecta.TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_s"
-                app:hintEnabled="false">
+                app:hintEnabled="false"
+                app:startIconDrawable="@drawable/ic_carnet">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etNombre"
+                    android:id="@+id/etDni"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_nombre"
-                    android:inputType="textPersonName|textCapWords" />
+                    android:hint="@string/hint_dni"
+                    android:inputType="number"
+                    android:maxLength="8" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Email -->
+            <!-- Nombres -->
             <TextView
                 style="@style/Widget.Recolecta.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_m"
-                android:text="@string/label_email" />
+                android:text="@string/label_nombres" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Recolecta.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                app:hintEnabled="false"
+                app:startIconDrawable="@drawable/ic_persona">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNombres"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_nombres"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLength="80" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Apellidos -->
+            <TextView
+                style="@style/Widget.Recolecta.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:text="@string/label_apellidos" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Recolecta.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                app:hintEnabled="false"
+                app:startIconDrawable="@drawable/ic_persona">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etApellidos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_apellidos"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLength="80" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Correo -->
+            <TextView
+                style="@style/Widget.Recolecta.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:text="@string/label_correo" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Recolecta.TextInput"
@@ -83,7 +144,7 @@
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_email_ciudadano"
+                    android:hint="@string/hint_correo"
                     android:inputType="textEmailAddress" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -108,7 +169,7 @@
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_password"
+                    android:hint="@string/hint_contrasena"
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -137,62 +198,40 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Dirección (opcional) -->
+            <!-- Zona (desplegable) -->
             <TextView
                 style="@style/Widget.Recolecta.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_m"
-                android:text="@string/label_direccion" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Recolecta.TextInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espacio_s"
-                app:hintEnabled="false">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etDireccion"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/hint_direccion"
-                    android:inputType="textPostalAddress" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Distrito (desplegable) -->
-            <TextView
-                style="@style/Widget.Recolecta.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espacio_m"
-                android:text="@string/label_distrito" />
+                android:text="@string/label_zona" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Recolecta.TextInput.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_s"
-                app:hintEnabled="false">
+                app:hintEnabled="false"
+                app:startIconDrawable="@drawable/ic_ubicacion">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/actvDistrito"
+                    android:id="@+id/actvZona"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:hint="@string/hint_zona"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Términos -->
-            <com.google.android.material.checkbox.MaterialCheckBox
-                android:id="@+id/cbTerminos"
-                android:layout_width="match_parent"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUbicarZona"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espacio_m"
-                android:text="@string/registro_terminos"
-                android:textColor="@color/dark"
-                android:textSize="@dimen/texto_secundario" />
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:text="@string/btn_ubicar_zona"
+                app:icon="@drawable/ic_mi_ubicacion" />
 
-            <!-- 36b: alerta de error, oculta por defecto -->
+            <!-- Alerta de error, oculta por defecto -->
             <include
                 android:id="@+id/alertaRegistro"
                 layout="@layout/view_alerta"
@@ -207,7 +246,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espacio_l"
-                android:text="@string/btn_crear_cuenta" />
+                android:text="@string/btn_registrarse" />
 
             <!-- ¿Ya tienes cuenta? -->
             <LinearLayout

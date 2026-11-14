@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avance 09 · 3. Programaciones de mi zona, por mes -->
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/swipe"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/espacio_m"
+        android:paddingTop="@dimen/espacio_m">
+
+        <TextView
+            android:id="@+id/tvZona"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/espacio_xs"
+            android:gravity="center_vertical"
+            android:textColor="@color/muted"
+            android:textSize="@dimen/texto_secundario"
+            app:drawableStartCompat="@drawable/ic_ubicacion"
+            app:drawableTint="@color/primary"
+            tools:text="Tu zona: Zona Norte" />
+
+        <!-- Selector de mes -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Recolecta.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            app:cardBackgroundColor="@color/primary_soft"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/espacio_xs">
+
+                <ImageButton
+                    android:id="@+id/btnMesAnterior"
+                    android:layout_width="@dimen/boton_mapa"
+                    android:layout_height="@dimen/boton_mapa"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_mes_anterior"
+                    android:rotation="180"
+                    android:src="@drawable/ic_chevron"
+                    app:tint="@color/primary" />
+
+                <TextView
+                    android:id="@+id/tvMes"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:drawablePadding="@dimen/espacio_s"
+                    android:gravity="center"
+                    android:textColor="@color/dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_calendario"
+                    app:drawableTint="@color/primary"
+                    tools:text="Noviembre 2026" />
+
+                <ImageButton
+                    android:id="@+id/btnMesSiguiente"
+                    android:layout_width="@dimen/boton_mapa"
+                    android:layout_height="@dimen/boton_mapa"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_mes_siguiente"
+                    android:src="@drawable/ic_chevron"
+                    app:tint="@color/primary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Aviso: el camión está recorriendo la zona ahora mismo -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardEnVivo"
+            style="@style/Widget.Recolecta.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:visibility="gone"
+            app:strokeColor="@color/primary"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/espacio_m">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_camion"
+                    app:tint="@color/primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espacio_m"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/en_vivo_titulo"
+                        android:textColor="@color/dark"
+                        android:textSize="@dimen/texto_secundario"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvEnVivo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/muted"
+                        android:textSize="@dimen/texto_pequeno"
+                        tools:text="Camión 01 · inició a las 06:15" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnVerEnVivo"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_ver_en_vivo" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvDias"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="@dimen/espacio_m" />
+
+            <include
+                android:id="@+id/vacio"
+                layout="@layout/view_estado_vacio" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
