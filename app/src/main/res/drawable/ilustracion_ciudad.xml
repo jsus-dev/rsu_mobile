@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ilustración de ciudad con árboles al pie del registro de ciudadano -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="72dp"
+    android:viewportWidth="360"
+    android:viewportHeight="72">
+
+    <!-- Edificios del fondo -->
+    <path android:fillColor="#D1FAE5" android:pathData="M20,30h26v42h-26z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M52,18h22v54h-22z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M80,34h30v38h-30z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M150,22h24v50h-24z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M180,10h28v62h-28z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M214,28h24v44h-24z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M262,20h26v52h-26z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M294,32h30v40h-30z" />
+
+    <!-- Edificios del frente -->
+    <path android:fillColor="#A7F3D0" android:pathData="M36,42h24v30h-24z" />
+    <path android:fillColor="#A7F3D0" android:pathData="M118,36h26v36h-26z" />
+    <path android:fillColor="#A7F3D0" android:pathData="M196,40h22v32h-22z" />
+    <path android:fillColor="#A7F3D0" android:pathData="M244,44h22v28h-22z" />
+    <path android:fillColor="#A7F3D0" android:pathData="M310,46h26v26h-26z" />
+
+    <!-- Ventanas -->
+    <path android:fillColor="#FFFFFF" android:pathData="M186,18h6v6h-6zM196,18h6v6h-6zM186,30h6v6h-6zM196,30h6v6h-6zM58,26h5v5h-5zM66,26h5v5h-5zM58,38h5v5h-5zM66,38h5v5h-5zM268,28h6v6h-6zM278,28h6v6h-6z" />
+
+    <!-- Árboles -->
+    <path android:fillColor="#16A34A" android:pathData="M12,52m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+    <path android:fillColor="#15803D" android:pathData="M11,60h3v12h-3z" />
+    <path android:fillColor="#22C55E" android:pathData="M104,56m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <path android:fillColor="#15803D" android:pathData="M103,62h3v10h-3z" />
+    <path android:fillColor="#16A34A" android:pathData="M232,54m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path android:fillColor="#15803D" android:pathData="M231,60h3v12h-3z" />
+    <path android:fillColor="#16A34A" android:pathData="M348,50m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+    <path android:fillColor="#15803D" android:pathData="M347,58h3v14h-3z" />
+
+    <!-- Suelo -->
+    <path android:fillColor="#86EFAC" android:pathData="M0,68h360v4h-360z" />
+</vector>

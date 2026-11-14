@@ -68,12 +68,11 @@ public class RegistroViewModel extends ViewModel {
     }
 
     public void registrar(String dni, String nombres, String apellidos, String email,
-                          String password, String confirmarPassword) {
+                          String password) {
         error.setValue(null);
 
         // Se muestra un solo error a la vez, en el orden del formulario
-        if (dni.isEmpty() || nombres.isEmpty() || apellidos.isEmpty() || email.isEmpty()
-                || password.isEmpty() || confirmarPassword.isEmpty()) {
+        if (dni.isEmpty() || nombres.isEmpty() || apellidos.isEmpty() || email.isEmpty() || password.isEmpty()) {
             error.setValue("Completa todos los campos");
             return;
         }
@@ -87,10 +86,6 @@ public class RegistroViewModel extends ViewModel {
         }
         if (password.length() < Constantes.PASSWORD_MIN) {
             error.setValue("La contraseña debe tener al menos " + Constantes.PASSWORD_MIN + " caracteres");
-            return;
-        }
-        if (!password.equals(confirmarPassword)) {
-            error.setValue("Las contraseñas no coinciden");
             return;
         }
         CiudadanoResponses.Zona zona = zonaSeleccionada.getValue();

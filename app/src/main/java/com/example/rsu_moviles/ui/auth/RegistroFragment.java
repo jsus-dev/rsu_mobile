@@ -50,6 +50,7 @@ public class RegistroFragment extends Fragment {
     }
 
     private void configurarEventos() {
+        binding.toolbarAuth.toolbar.setTitle(R.string.titulo_registro_ciudadano);
         binding.toolbarAuth.toolbar.setNavigationOnClickListener(v ->
                 Navigation.findNavController(v).navigateUp());
 
@@ -71,10 +72,10 @@ public class RegistroFragment extends Fragment {
                 texto(binding.etNombres, true),
                 texto(binding.etApellidos, true),
                 texto(binding.etEmail, true),
-                texto(binding.etPassword, false),
-                texto(binding.etConfirmarPassword, false)));
+                texto(binding.etPassword, false)));
 
-        binding.tvIniciaSesion.setOnClickListener(v -> irALogin());
+        // Tocar cualquier parte de la fila "Zona" abre la lista de zonas
+        binding.actvZona.setOnClickListener(v -> binding.actvZona.showDropDown());
     }
 
     private void observarViewModel() {
@@ -112,12 +113,6 @@ public class RegistroFragment extends Fragment {
             startActivity(new Intent(requireContext(), CiudadanoActivity.class));
             requireActivity().finish();
         });
-    }
-
-    private void irALogin() {
-        Bundle args = new Bundle();
-        args.putString(Constantes.ARG_TIPO_ACCESO, Constantes.TIPO_CIUDADANO);
-        Navigation.findNavController(requireView()).navigate(R.id.action_registro_a_login, args);
     }
 
     private String texto(TextInputEditText campo, boolean recortar) {

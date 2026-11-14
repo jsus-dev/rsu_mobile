@@ -194,6 +194,7 @@
     </plurals>
 
     <!-- ===== Avance 09: app del ciudadano ===== -->
+    <string name="titulo_registro_ciudadano">Registro de Ciudadano</string>
     <string name="registro_titulo_ciudadano">RSU Ciudadano</string>
     <string name="registro_eslogan">Juntos por una ciudad más limpia</string>
     <string name="label_nombres">Nombres</string>
@@ -206,7 +207,7 @@
     <string name="hint_contrasena">Ingrese su contraseña</string>
     <string name="hint_zona">Seleccione su zona</string>
     <string name="btn_registrarse">Registrarse</string>
-    <string name="btn_ubicar_zona">Encontrar mi zona con mi ubicación</string>
+    <string name="btn_ubicar_zona">¿No sabes tu zona? Encuéntrala con tu ubicación</string>
     <string name="registro_bienvenida">¡Bienvenido! Tu cuenta fue creada</string>
     <string name="cargando_zonas">Cargando zonas…</string>
 

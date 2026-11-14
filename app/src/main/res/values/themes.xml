@@ -102,6 +102,38 @@
         <item name="android:gravity">center_vertical</item>
     </style>
 
+    <!-- Avance 09: campo del registro de ciudadano, sin caja propia (la fila ya tiene borde) -->
+    <style name="Widget.Recolecta.CampoRegistro" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundMode">none</item>
+        <item name="hintEnabled">false</item>
+        <item name="endIconTint">@color/muted</item>
+        <item name="endIconMinSize">32dp</item>
+    </style>
+
+    <!-- La flecha del desplegable exige una caja: se usa una transparente y sin línea -->
+    <style name="Widget.Recolecta.CampoRegistro.Desplegable" parent="Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu">
+        <item name="boxBackgroundMode">filled</item>
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="boxCollapsedPaddingTop">0dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="endIconTint">@color/dark</item>
+        <item name="endIconMinSize">32dp</item>
+    </style>
+
+    <!-- Texto del campo: indicación gris ("Ingrese su DNI") justo debajo del nombre -->
+    <style name="Widget.Recolecta.CampoRegistro.Texto" parent="">
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">@dimen/espacio_s</item>
+        <item name="android:textSize">@dimen/texto_secundario</item>
+        <item name="android:textColor">@color/dark</item>
+        <item name="android:textColorHint">@color/muted</item>
+        <item name="android:background">@null</item>
+    </style>
+
     <!-- Subtítulo de sección ("Programaciones", "Estado de asistencia del personal") -->
     <style name="Widget.Recolecta.Seccion" parent="">
         <item name="android:textColor">@color/dark</item>
