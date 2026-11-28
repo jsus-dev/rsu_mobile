@@ -1,0 +1,65 @@
+=====================================================================
+ RECOLECTA - Avance 09: datos de prueba para "Registro de Ciudadano"
+=====================================================================
+
+Datos ficticios para registrar ciudadanos desde la app móvil
+(Bienvenida -> Registrarme). No chocan con los seeders de la web:
+
+  - UsuariosDePruebaSeeder ya crea 2 ciudadanos:
+      ana.torres@example.com    / 123456
+      jorge.vasquez@example.com / 123456
+  - El personal usa los DNI 00000000 y 70000001 a 70000026.
+  - Por eso aquí se usan otros correos y DNI que empiezan con 4.
+
+Reglas del formulario (las valida el servidor):
+  - DNI: 8 dígitos, no repetido.
+  - Correo: válido y no repetido.
+  - Contraseña: mínimo 8 caracteres.
+  - Zona: una de las zonas activas (en kiara.website hoy son
+    "Zona Prueba 1" y "Zona Prueba 2").
+
+---------------------------------------------------------------------
+ REGISTRO 1
+---------------------------------------------------------------------
+  DNI:         45871236
+  Nombres:     María Fernanda
+  Apellidos:   Chávez Ramírez
+  Correo:      maria.chavez@example.com
+  Contraseña:  Recolecta2026
+  Zona:        Zona Prueba 1
+
+---------------------------------------------------------------------
+ REGISTRO 2
+---------------------------------------------------------------------
+  DNI:         46392815
+  Nombres:     Luis Alberto
+  Apellidos:   Sánchez Quispe
+  Correo:      luis.sanchez@example.com
+  Contraseña:  Recolecta2026
+  Zona:        Zona Prueba 2
+
+---------------------------------------------------------------------
+ REGISTRO 3
+---------------------------------------------------------------------
+  DNI:         47120548
+  Nombres:     Rosa Elena
+  Apellidos:   Mendoza Paredes
+  Correo:      rosa.mendoza@example.com
+  Contraseña:  Recolecta2026
+  Zona:        Zona Prueba 1
+               (usa "¿No sabes tu zona? Encuéntrala con tu ubicación"
+                para probar la pantalla 2 del Avance)
+
+---------------------------------------------------------------------
+ Notas
+---------------------------------------------------------------------
+  - Después de registrarse, la app entra directo a "Mis Programaciones".
+  - Para volver a entrar: Iniciar Sesión -> Soy Ciudadano -> correo y
+    contraseña de arriba.
+  - Si un registro dice "Ya existe una cuenta con este DNI" o "Este
+    correo ya está registrado", ya se usó: cambia un dígito del DNI y
+    el correo (ej. maria.chavez2@example.com).
+  - Los 2 ciudadanos del seeder (Ana y Jorge) no tienen DNI ni zona:
+    al entrar, la app pedirá elegir zona (Perfil -> Mi zona -> Cambiar).
+  - Para ver programaciones y el camión en vivo, la zona elegida debe
+    tener programaciones creadas en el panel web.
